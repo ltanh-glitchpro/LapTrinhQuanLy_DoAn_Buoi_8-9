@@ -83,12 +83,12 @@ namespace QLBanHang.Forms
                     // --- MỞ FORM CHÍNH (DASHBOARD) ---
                     // Bạn nhớ bỏ comment 3 dòng dưới khi đã tạo frmMain nhé
 
-                    // frmMain f = new frmMain();
-                    // this.Hide(); // Ẩn form đăng nhập
-                    // f.ShowDialog(); // Hiện form chính
+                     frmMainAdmin f = new frmMainAdmin();
+                     this.Hide(); // Ẩn form đăng nhập
+                     f.ShowDialog(); // Hiện form chính
 
                     // Khi tắt form chính thì hiện lại form đăng nhập (hoặc thoát luôn tùy bạn)
-                    // this.Show(); 
+                     this.Show(); 
                 }
             }
             catch (Exception ex)

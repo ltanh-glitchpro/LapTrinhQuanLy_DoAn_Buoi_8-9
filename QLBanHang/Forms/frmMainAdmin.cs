@@ -1,4 +1,5 @@
 ﻿using System;
+using System.Drawing;
 using System.Windows.Forms;
 using Sunny.UI;
 using QLBanHang.UserControls;
@@ -7,38 +8,72 @@ namespace QLBanHang.Forms
 {
     public partial class frmMainAdmin : UIForm
     {
-        UC_Dashboard ucDashboard = new UC_Dashboard();
-        UC_SanPham ucSanPham = new UC_SanPham();
-        UC_KhachHang ucKhachHang = new UC_KhachHang();
-        UC_HoaDon ucHoaDon = new UC_HoaDon();
-        UC_NhanVien ucNhanVien = new UC_NhanVien();
-        UC_NhapKho ucNhapKho = new UC_NhapKho();
-        UC_TaiKhoan ucTaiKhoan = new UC_TaiKhoan();
+        private System.Windows.Forms.Timer marqueeTimer;
+        private string marqueeText = string.Empty;
+        private int marqueePos = 0;
 
         public frmMainAdmin()
         {
             InitializeComponent();
             WindowState = FormWindowState.Maximized;
+            this.Style = UIStyle.Black;
         }
 
         private void frmMainAdmin_Load(object sender, EventArgs e)
         {
-            LoadUC(ucDashboard);
+
+            // initialize marquee for uiLedDisplay1
+            if (uiLedDisplay1 != null)
+            {
+                // keep original text and add some spacing for smooth loop
+                marqueeText = uiLedDisplay1.Text + "    ";
+                marqueePos = 0;
+
+                marqueeTimer = new System.Windows.Forms.Timer();
+                marqueeTimer.Interval = 200; // ms, tweak for speed
+                marqueeTimer.Tick += MarqueeTimer_Tick;
+                marqueeTimer.Start();
+            }
         }
 
-        void LoadUC(UserControl uc)
+        private void MarqueeTimer_Tick(object? sender, EventArgs e)
         {
-            panelMain.Controls.Clear();
-            uc.Dock = DockStyle.Fill;
-            panelMain.Controls.Add(uc);
+            if (string.IsNullOrEmpty(marqueeText) || uiLedDisplay1 == null) return;
+
+            marqueePos++;
+            if (marqueePos >= marqueeText.Length) marqueePos = 0;
+
+            // rotate text so it appears to scroll from right to left
+            uiLedDisplay1.Text = marqueeText.Substring(marqueePos) + marqueeText.Substring(0, marqueePos);
+        }
+        
+        private void btnDangXuat_Click(object sender, EventArgs e)
+        {
+            var res = MessageBox.Show("Bạn có chắc muốn đăng xuất?", "Xác nhận", MessageBoxButtons.YesNo, MessageBoxIcon.Question);
+            if (res == DialogResult.Yes)
+            {
+                // stop marquee timer
+                if (marqueeTimer != null)
+                {
+                    marqueeTimer.Stop();
+                    marqueeTimer.Tick -= MarqueeTimer_Tick;
+                    marqueeTimer.Dispose();
+                    marqueeTimer = null;
+                }
+                Close();
+            }
         }
 
-        private void btnTrangChu_Click(object sender, EventArgs e) => LoadUC(ucDashboard);
-        private void btnSanPham_Click(object sender, EventArgs e) => LoadUC(ucSanPham);
-        private void btnKhachHang_Click(object sender, EventArgs e) => LoadUC(ucKhachHang);
-        private void btnHoaDon_Click(object sender, EventArgs e) => LoadUC(ucHoaDon);
-        private void btnNhanVien_Click(object sender, EventArgs e) => LoadUC(ucNhanVien);
-        private void btnNhapKho_Click(object sender, EventArgs e) => LoadUC(ucNhapKho);
-        private void btnTaiKhoan_Click(object sender, EventArgs e) => LoadUC(ucTaiKhoan);
+        protected override void OnFormClosed(FormClosedEventArgs e)
+        {
+            if (marqueeTimer != null)
+            {
+                marqueeTimer.Stop();
+                marqueeTimer.Tick -= MarqueeTimer_Tick;
+                marqueeTimer.Dispose();
+                marqueeTimer = null;
+            }
+            base.OnFormClosed(e);
+        }
     }
 }

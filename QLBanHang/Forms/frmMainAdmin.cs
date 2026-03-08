@@ -21,6 +21,7 @@ namespace QLBanHang.Forms
 
         private void frmMainAdmin_Load(object sender, EventArgs e)
         {
+            LoadUserControl(new UC_Dashboard());
 
             // initialize marquee for uiLedDisplay1
             if (uiLedDisplay1 != null)
@@ -46,7 +47,7 @@ namespace QLBanHang.Forms
             // rotate text so it appears to scroll from right to left
             uiLedDisplay1.Text = marqueeText.Substring(marqueePos) + marqueeText.Substring(0, marqueePos);
         }
-        
+
         private void btnDangXuat_Click(object sender, EventArgs e)
         {
             var res = MessageBox.Show("Bạn có chắc muốn đăng xuất?", "Xác nhận", MessageBoxButtons.YesNo, MessageBoxIcon.Question);
@@ -74,6 +75,53 @@ namespace QLBanHang.Forms
                 marqueeTimer = null;
             }
             base.OnFormClosed(e);
+        }
+        private void LoadUserControl(UserControl uc)
+        {
+            panelMain.Controls.Clear();
+            uc.Dock = DockStyle.Fill;
+            uc.Location = new Point((panelMain.Width - uc.Width) / 2, (panelMain.Height - uc.Height) / 2);
+            uc.Anchor = AnchorStyles.None;
+            panelMain.Controls.Add(uc);
+        }
+
+        private void btnHoaDon_Click(object sender, EventArgs e)
+        {
+            LoadUserControl(new UC_DonHang());
+        }
+
+        private void btnTrangChu_Click(object sender, EventArgs e)
+        {
+            LoadUserControl(new UC_Dashboard());
+        }
+
+        private void btnSanPham_Click(object sender, EventArgs e)
+        {
+            LoadUserControl(new UC_SanPham());
+        }
+
+        private void uiSymbolButtonThuNho_Click(object sender, EventArgs e)
+        {
+            // thu nhỏ form về taskbar
+            this.WindowState = FormWindowState.Minimized;
+        }
+
+        private void uiSymbolButtonThoat_Click(object sender, EventArgs e)
+        {
+            // hỏi người dùng có chắc muốn thoát không
+            var res = MessageBox.Show("Bạn có chắc muốn thoát?", "Xác nhận", MessageBoxButtons.YesNo, MessageBoxIcon.Question);
+            if (res == DialogResult.Yes)
+            {
+                // stop marquee timer
+                if (marqueeTimer != null)
+                {
+                    marqueeTimer.Stop();
+                    marqueeTimer.Tick -= MarqueeTimer_Tick;
+                    marqueeTimer.Dispose();
+                    marqueeTimer = null;
+                }
+                Application.Exit();
+            }
         }
     }
 }

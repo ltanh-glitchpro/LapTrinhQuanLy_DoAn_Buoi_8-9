@@ -15,44 +15,45 @@ namespace QLBanHang.UserControls
         public UC_Dashboard()
         {
             InitializeComponent();
+            this.Load += UC_Dashboard_Load;
         }
 
-        private void UC_Dashboard_Load(object sender, EventArgs e)
+        private async void UC_Dashboard_Load(object sender, EventArgs e)
         {
             ApplyRoundedCorners();
-            LoadData();
+            await LoadDataAsync(); // Gọi hàm chạy ngầm
             Resize += UC_Dashboard_Resize;
         }
 
-        void LoadData()
+        // 2. Đổi hàm LoadData cũ thành hàm Async
+        async Task LoadDataAsync()
         {
-            using (SqlConnection cn = new SqlConnection(conn))
+            try
             {
-                cn.Open();
+                using (SqlConnection cn = new SqlConnection(conn))
+                {
+                    await cn.OpenAsync(); // Mở kết nối ngầm
 
-                // ===== Số đơn =====
-                SqlCommand cmd1 = new SqlCommand(
-                "SELECT COUNT(*) FROM HoaDonBan WHERE CAST(NgayBan AS DATE)=CAST(GETDATE() AS DATE)", cn);
+                    // ===== Số đơn =====
+                    SqlCommand cmd1 = new SqlCommand("SELECT COUNT(*) FROM HoaDonBan", cn);
+                    var kq1 = await cmd1.ExecuteScalarAsync(); // Truy vấn ngầm
+                    lblSoDon.Text = kq1?.ToString() ?? "0";
 
-                lblSoDon.Text = cmd1.ExecuteScalar().ToString();
+                    // ===== Doanh thu =====
+                    SqlCommand cmd2 = new SqlCommand("SELECT ISNULL(SUM(TongTien),0) FROM HoaDonBan", cn);
+                    var kq2 = await cmd2.ExecuteScalarAsync(); // Truy vấn ngầm
+                    lblDoanhThu.Text = string.Format("{0:N0} VNĐ", kq2 ?? 0);
 
-
-                // ===== Doanh thu =====
-                SqlCommand cmd2 = new SqlCommand(
-                "SELECT ISNULL(SUM(TongTien),0) FROM HoaDonBan WHERE CAST(NgayBan AS DATE)=CAST(GETDATE() AS DATE)", cn);
-
-                lblDoanhThu.Text = cmd2.ExecuteScalar().ToString() + " VNĐ";
-
-
-                // ===== Sản phẩm =====
-                SqlCommand cmd3 = new SqlCommand(
-                "SELECT ISNULL(SUM(SoLuong),0) FROM ChiTietHoaDonBan ct " +
-                "JOIN HoaDonBan hd ON ct.MaHoaDon = hd.MaHoaDon " +
-                "WHERE CAST(hd.NgayBan AS DATE)=CAST(GETDATE() AS DATE)", cn);
-
-                lblSoSP.Text = cmd3.ExecuteScalar().ToString();
+                    // ===== Sản phẩm =====
+                    SqlCommand cmd3 = new SqlCommand("SELECT ISNULL(SUM(SoLuong),0) FROM ChiTietHoaDonBan", cn);
+                    var kq3 = await cmd3.ExecuteScalarAsync(); // Truy vấn ngầm
+                    lblSoSP.Text = kq3?.ToString() ?? "0";
+                }
             }
-
+            catch (Exception ex)
+            {
+                MessageBox.Show("Lỗi load Dashboard: " + ex.Message);
+            }
         }
 
         void UC_Dashboard_Resize(object? sender, EventArgs e)

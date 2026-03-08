@@ -28,143 +28,132 @@
         /// </summary>
         private void InitializeComponent()
         {
-            dgvSanPham = new DataGridView();
-            txtID = new TextBox();
-            txtTen = new TextBox();
-            txtGiaNhap = new TextBox();
-            txtGiaBan = new TextBox();
-            txtSoLuong = new TextBox();
-            txtDonVi = new TextBox();
-            txtSearch = new TextBox();
-            cbChatLieu = new ComboBox();
-            btnAdd = new Button();
-            btnUpdate = new Button();
-            btnDelete = new Button();
-            ((System.ComponentModel.ISupportInitialize)dgvSanPham).BeginInit();
+            uiLabel1 = new Sunny.UI.UILabel();
+            cboBoLoc = new Sunny.UI.UIComboBox();
+            cboTimKiemTheo = new Sunny.UI.UIComboBox();
+            btnThem = new Sunny.UI.UIButton();
+            txtTimKiem = new Sunny.UI.UITextBox();
+            flpDanhSachSP = new FlowLayoutPanel();
             SuspendLayout();
             // 
-            // dgvSanPham
+            // uiLabel1
             // 
-            dgvSanPham.ColumnHeadersHeight = 29;
-            dgvSanPham.Location = new Point(20, 200);
-            dgvSanPham.Name = "dgvSanPham";
-            dgvSanPham.RowHeadersWidth = 51;
-            dgvSanPham.Size = new Size(900, 300);
-            dgvSanPham.TabIndex = 0;
+            uiLabel1.Font = new Font("Segoe UI", 24F, FontStyle.Bold, GraphicsUnit.Point, 163);
+            uiLabel1.ForeColor = Color.White;
+            uiLabel1.Location = new Point(56, 21);
+            uiLabel1.Name = "uiLabel1";
+            uiLabel1.Size = new Size(270, 65);
+            uiLabel1.TabIndex = 0;
+            uiLabel1.Text = "SẢN PHẨM";
             // 
-            // txtID
+            // cboBoLoc
             // 
-            txtID.Location = new Point(20, 20);
-            txtID.Name = "txtID";
-            txtID.Size = new Size(100, 27);
-            txtID.TabIndex = 1;
+            cboBoLoc.DataSource = null;
+            cboBoLoc.FillColor = Color.White;
+            cboBoLoc.Font = new Font("Segoe UI", 10.2F, FontStyle.Bold);
+            cboBoLoc.ItemHoverColor = Color.FromArgb(155, 200, 255);
+            cboBoLoc.Items.AddRange(new object[] { "Tất cả" });
+            cboBoLoc.ItemSelectForeColor = Color.FromArgb(235, 243, 255);
+            cboBoLoc.Location = new Point(66, 91);
+            cboBoLoc.Margin = new Padding(4, 5, 4, 5);
+            cboBoLoc.MinimumSize = new Size(63, 0);
+            cboBoLoc.Name = "cboBoLoc";
+            cboBoLoc.Padding = new Padding(0, 0, 30, 2);
+            cboBoLoc.Radius = 20;
+            cboBoLoc.RectColor = Color.FromArgb(255, 192, 192);
+            cboBoLoc.Size = new Size(145, 41);
+            cboBoLoc.SymbolSize = 24;
+            cboBoLoc.TabIndex = 1;
+            cboBoLoc.Text = "Tất cả";
+            cboBoLoc.TextAlignment = ContentAlignment.MiddleLeft;
+            cboBoLoc.Watermark = "";
             // 
-            // txtTen
+            // cboTimKiemTheo
             // 
-            txtTen.Location = new Point(150, 20);
-            txtTen.Name = "txtTen";
-            txtTen.Size = new Size(100, 27);
-            txtTen.TabIndex = 2;
+            cboTimKiemTheo.DataSource = null;
+            cboTimKiemTheo.FillColor = Color.White;
+            cboTimKiemTheo.Font = new Font("Segoe UI", 10.2F, FontStyle.Bold);
+            cboTimKiemTheo.ItemHoverColor = Color.FromArgb(155, 200, 255);
+            cboTimKiemTheo.Items.AddRange(new object[] { "Tên Sản Phẩm" });
+            cboTimKiemTheo.ItemSelectForeColor = Color.FromArgb(235, 243, 255);
+            cboTimKiemTheo.Location = new Point(219, 91);
+            cboTimKiemTheo.Margin = new Padding(4, 5, 4, 5);
+            cboTimKiemTheo.MinimumSize = new Size(63, 0);
+            cboTimKiemTheo.Name = "cboTimKiemTheo";
+            cboTimKiemTheo.Padding = new Padding(0, 0, 30, 2);
+            cboTimKiemTheo.Radius = 20;
+            cboTimKiemTheo.RectColor = Color.FromArgb(255, 192, 192);
+            cboTimKiemTheo.Size = new Size(145, 44);
+            cboTimKiemTheo.SymbolSize = 24;
+            cboTimKiemTheo.TabIndex = 2;
+            cboTimKiemTheo.Text = "Tên SP";
+            cboTimKiemTheo.TextAlignment = ContentAlignment.MiddleLeft;
+            cboTimKiemTheo.Watermark = "";
             // 
-            // txtGiaNhap
+            // btnThem
             // 
-            txtGiaNhap.Location = new Point(280, 20);
-            txtGiaNhap.Name = "txtGiaNhap";
-            txtGiaNhap.Size = new Size(100, 27);
-            txtGiaNhap.TabIndex = 3;
+            btnThem.FillColor = Color.FromArgb(255, 192, 192);
+            btnThem.Font = new Font("Segoe UI", 10.2F, FontStyle.Bold);
+            btnThem.ForeColor = Color.Black;
+            btnThem.Location = new Point(1027, 91);
+            btnThem.MinimumSize = new Size(1, 1);
+            btnThem.Name = "btnThem";
+            btnThem.Radius = 20;
+            btnThem.Size = new Size(125, 44);
+            btnThem.TabIndex = 3;
+            btnThem.Text = "Thêm";
+            btnThem.TipsFont = new Font("Microsoft Sans Serif", 9F, FontStyle.Regular, GraphicsUnit.Point, 163);
+            btnThem.Click += btnThem_Click;
             // 
-            // txtGiaBan
+            // txtTimKiem
             // 
-            txtGiaBan.Location = new Point(410, 20);
-            txtGiaBan.Name = "txtGiaBan";
-            txtGiaBan.Size = new Size(100, 27);
-            txtGiaBan.TabIndex = 4;
+            txtTimKiem.Font = new Font("Segoe UI", 10.2F, FontStyle.Bold);
+            txtTimKiem.Location = new Point(372, 91);
+            txtTimKiem.Margin = new Padding(4, 5, 4, 5);
+            txtTimKiem.MinimumSize = new Size(1, 16);
+            txtTimKiem.Name = "txtTimKiem";
+            txtTimKiem.Padding = new Padding(5);
+            txtTimKiem.Radius = 20;
+            txtTimKiem.RectColor = Color.FromArgb(255, 192, 192);
+            txtTimKiem.ShowText = false;
+            txtTimKiem.Size = new Size(375, 44);
+            txtTimKiem.TabIndex = 4;
+            txtTimKiem.TextAlignment = ContentAlignment.MiddleCenter;
+            txtTimKiem.Watermark = "Tìm Kiếm";
             // 
-            // txtSoLuong
+            // flpDanhSachSP
             // 
-            txtSoLuong.Location = new Point(540, 20);
-            txtSoLuong.Name = "txtSoLuong";
-            txtSoLuong.Size = new Size(100, 27);
-            txtSoLuong.TabIndex = 5;
-            // 
-            // txtDonVi
-            // 
-            txtDonVi.Location = new Point(670, 20);
-            txtDonVi.Name = "txtDonVi";
-            txtDonVi.Size = new Size(100, 27);
-            txtDonVi.TabIndex = 6;
-            // 
-            // txtSearch
-            // 
-            txtSearch.Location = new Point(250, 60);
-            txtSearch.Name = "txtSearch";
-            txtSearch.Size = new Size(200, 27);
-            txtSearch.TabIndex = 8;
-            // 
-            // cbChatLieu
-            // 
-            cbChatLieu.Location = new Point(20, 60);
-            cbChatLieu.Name = "cbChatLieu";
-            cbChatLieu.Size = new Size(200, 28);
-            cbChatLieu.TabIndex = 7;
-            // 
-            // btnAdd
-            // 
-            btnAdd.Location = new Point(20, 110);
-            btnAdd.Name = "btnAdd";
-            btnAdd.Size = new Size(94, 34);
-            btnAdd.TabIndex = 9;
-            btnAdd.Text = "Thêm";
-            // 
-            // btnUpdate
-            // 
-            btnUpdate.Location = new Point(120, 110);
-            btnUpdate.Name = "btnUpdate";
-            btnUpdate.Size = new Size(94, 34);
-            btnUpdate.TabIndex = 10;
-            btnUpdate.Text = "Sửa";
-            // 
-            // btnDelete
-            // 
-            btnDelete.Location = new Point(220, 110);
-            btnDelete.Name = "btnDelete";
-            btnDelete.Size = new Size(95, 34);
-            btnDelete.TabIndex = 11;
-            btnDelete.Text = "Xóa";
+            flpDanhSachSP.AutoScroll = true;
+            flpDanhSachSP.Location = new Point(66, 169);
+            flpDanhSachSP.Name = "flpDanhSachSP";
+            flpDanhSachSP.Padding = new Padding(40, 20, 0, 20);
+            flpDanhSachSP.Size = new Size(1101, 567);
+            flpDanhSachSP.TabIndex = 5;
             // 
             // UC_SanPham
             // 
-            Controls.Add(dgvSanPham);
-            Controls.Add(txtID);
-            Controls.Add(txtTen);
-            Controls.Add(txtGiaNhap);
-            Controls.Add(txtGiaBan);
-            Controls.Add(txtSoLuong);
-            Controls.Add(txtDonVi);
-            Controls.Add(cbChatLieu);
-            Controls.Add(txtSearch);
-            Controls.Add(btnAdd);
-            Controls.Add(btnUpdate);
-            Controls.Add(btnDelete);
+            AutoScaleDimensions = new SizeF(8F, 20F);
+            AutoScaleMode = AutoScaleMode.Font;
+            BackColor = Color.FromArgb(45, 45, 60);
+            Controls.Add(flpDanhSachSP);
+            Controls.Add(txtTimKiem);
+            Controls.Add(cboBoLoc);
+            Controls.Add(btnThem);
+            Controls.Add(cboTimKiemTheo);
+            Controls.Add(uiLabel1);
             Name = "UC_SanPham";
-            Size = new Size(1091, 672);
-            ((System.ComponentModel.ISupportInitialize)dgvSanPham).EndInit();
+            Size = new Size(1241, 758);
+            Load += UC_SanPham_Load;
             ResumeLayout(false);
-            PerformLayout();
         }
-        private System.Windows.Forms.DataGridView dgvSanPham;
-        private System.Windows.Forms.TextBox txtID;
-        private System.Windows.Forms.TextBox txtTen;
-        private System.Windows.Forms.TextBox txtGiaNhap;
-        private System.Windows.Forms.TextBox txtGiaBan;
-        private System.Windows.Forms.TextBox txtSoLuong;
-        private System.Windows.Forms.TextBox txtDonVi;
-        private System.Windows.Forms.TextBox txtSearch;
-        private System.Windows.Forms.ComboBox cbChatLieu;
-        private System.Windows.Forms.Button btnAdd;
-        private System.Windows.Forms.Button btnUpdate;
-        private System.Windows.Forms.Button btnDelete;
 
         #endregion
+
+        private Sunny.UI.UILabel uiLabel1;
+        private Sunny.UI.UIComboBox cboBoLoc;
+        private Sunny.UI.UIComboBox cboTimKiemTheo;
+        private Sunny.UI.UIButton btnThem;
+        private Sunny.UI.UITextBox txtTimKiem;
+        private FlowLayoutPanel flpDanhSachSP;
     }
 }

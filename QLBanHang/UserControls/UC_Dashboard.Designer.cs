@@ -57,7 +57,7 @@
             lblSoDon.ForeColor = Color.White;
             lblSoDon.Location = new Point(20, 60);
             lblSoDon.Name = "lblSoDon";
-            lblSoDon.Size = new Size(100, 43);
+            lblSoDon.Size = new Size(277, 43);
             lblSoDon.TabIndex = 1;
             lblSoDon.Text = "0";
             // 
@@ -88,7 +88,7 @@
             lblDoanhThu.ForeColor = Color.White;
             lblDoanhThu.Location = new Point(20, 60);
             lblDoanhThu.Name = "lblDoanhThu";
-            lblDoanhThu.Size = new Size(100, 43);
+            lblDoanhThu.Size = new Size(282, 43);
             lblDoanhThu.TabIndex = 1;
             lblDoanhThu.Text = "0 VNĐ";
             // 
@@ -119,7 +119,7 @@
             lblSoSP.ForeColor = Color.White;
             lblSoSP.Location = new Point(20, 60);
             lblSoSP.Name = "lblSoSP";
-            lblSoSP.Size = new Size(100, 43);
+            lblSoSP.Size = new Size(288, 43);
             lblSoSP.TabIndex = 1;
             lblSoSP.Text = "0";
             // 

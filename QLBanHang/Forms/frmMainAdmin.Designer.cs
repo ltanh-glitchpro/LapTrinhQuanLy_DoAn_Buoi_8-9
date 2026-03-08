@@ -27,6 +27,8 @@
             btnDangXuat = new Sunny.UI.UISymbolButton();
             btnTaiKhoan = new Sunny.UI.UISymbolButton();
             panelPhai = new Panel();
+            uiSymbolButtonThuNho = new Sunny.UI.UISymbolButton();
+            uiSymbolButtonThoat = new Sunny.UI.UISymbolButton();
             monthCalendar1 = new MonthCalendar();
             panelMain = new Panel();
             uC_Dashboard1 = new QLBanHang.UserControls.UC_Dashboard();
@@ -130,6 +132,7 @@
             btnTrangChu.TabIndex = 0;
             btnTrangChu.Text = "TRANG CHỦ";
             btnTrangChu.TipsFont = new Font("Microsoft Sans Serif", 9F, FontStyle.Regular, GraphicsUnit.Point, 163);
+            btnTrangChu.Click += btnTrangChu_Click;
             // 
             // btnNhanVien
             // 
@@ -168,6 +171,7 @@
             btnHoaDon.TabIndex = 1;
             btnHoaDon.Text = "ĐƠN HÀNG";
             btnHoaDon.TipsFont = new Font("Microsoft Sans Serif", 9F, FontStyle.Regular, GraphicsUnit.Point, 163);
+            btnHoaDon.Click += btnHoaDon_Click;
             // 
             // btnThongKe
             // 
@@ -206,6 +210,7 @@
             btnSanPham.TabIndex = 2;
             btnSanPham.Text = "SẢN PHẨM";
             btnSanPham.TipsFont = new Font("Microsoft Sans Serif", 9F, FontStyle.Regular, GraphicsUnit.Point, 163);
+            btnSanPham.Click += btnSanPham_Click;
             // 
             // btnDangXuat
             // 
@@ -250,12 +255,42 @@
             // panelPhai
             // 
             panelPhai.BackColor = Color.FromArgb(30, 30, 35);
+            panelPhai.Controls.Add(uiSymbolButtonThuNho);
+            panelPhai.Controls.Add(uiSymbolButtonThoat);
             panelPhai.Controls.Add(monthCalendar1);
             panelPhai.Dock = DockStyle.Right;
             panelPhai.Location = new Point(1085, 0);
             panelPhai.Name = "panelPhai";
             panelPhai.Size = new Size(285, 925);
             panelPhai.TabIndex = 2;
+            // 
+            // uiSymbolButtonThuNho
+            // 
+            uiSymbolButtonThuNho.FillColor = Color.Transparent;
+            uiSymbolButtonThuNho.Font = new Font("Microsoft Sans Serif", 12F, FontStyle.Regular, GraphicsUnit.Point, 163);
+            uiSymbolButtonThuNho.Location = new Point(190, 22);
+            uiSymbolButtonThuNho.MinimumSize = new Size(1, 1);
+            uiSymbolButtonThuNho.Name = "uiSymbolButtonThuNho";
+            uiSymbolButtonThuNho.RectColor = Color.Transparent;
+            uiSymbolButtonThuNho.Size = new Size(33, 31);
+            uiSymbolButtonThuNho.Symbol = 61544;
+            uiSymbolButtonThuNho.TabIndex = 10;
+            uiSymbolButtonThuNho.TipsFont = new Font("Microsoft Sans Serif", 9F, FontStyle.Regular, GraphicsUnit.Point, 163);
+            uiSymbolButtonThuNho.Click += uiSymbolButtonThuNho_Click;
+            // 
+            // uiSymbolButtonThoat
+            // 
+            uiSymbolButtonThoat.FillColor = Color.Transparent;
+            uiSymbolButtonThoat.Font = new Font("Microsoft Sans Serif", 12F, FontStyle.Regular, GraphicsUnit.Point, 163);
+            uiSymbolButtonThoat.Location = new Point(229, 22);
+            uiSymbolButtonThoat.MinimumSize = new Size(1, 1);
+            uiSymbolButtonThoat.Name = "uiSymbolButtonThoat";
+            uiSymbolButtonThoat.RectColor = Color.Transparent;
+            uiSymbolButtonThoat.Size = new Size(33, 31);
+            uiSymbolButtonThoat.Symbol = 61453;
+            uiSymbolButtonThoat.TabIndex = 9;
+            uiSymbolButtonThoat.TipsFont = new Font("Microsoft Sans Serif", 9F, FontStyle.Regular, GraphicsUnit.Point, 163);
+            uiSymbolButtonThoat.Click += uiSymbolButtonThoat_Click;
             // 
             // monthCalendar1
             // 
@@ -321,5 +356,7 @@
         private MonthCalendar monthCalendar1;
         private UserControls.UC_Dashboard uC_Dashboard1;
         private Sunny.UI.UILedDisplay uiLedDisplay1;
+        private Sunny.UI.UISymbolButton uiSymbolButtonThuNho;
+        private Sunny.UI.UISymbolButton uiSymbolButtonThoat;
     }
 }

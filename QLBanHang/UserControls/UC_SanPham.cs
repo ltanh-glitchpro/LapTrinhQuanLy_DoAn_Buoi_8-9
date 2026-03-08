@@ -1,10 +1,10 @@
-﻿using Microsoft.Data.SqlClient;
-using QLBanHang.Data;
+﻿using QLBanHang.Data;
 using System;
 using System.Collections.Generic;
 using System.ComponentModel;
 using System.Data;
 using System.Drawing;
+using System.Drawing.Drawing2D;
 using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
@@ -14,108 +14,91 @@ namespace QLBanHang.UserControls
 {
     public partial class UC_SanPham : UserControl
     {
-        string conn = @"Data Source=LAPTOP-TUANANH;Initial Catalog=QLBanHang;Integrated Security=True; TrustServerCertificate=True";
+        QLBHDbContext db = new QLBHDbContext(); // Khởi tạo DbContext
+
         public UC_SanPham()
         {
             InitializeComponent();
+            this.Resize += UC_SanPham_Resize;
+            // Bật tính năng vẽ nền mượt mà (Double Buffer) cho màn hình và FlowLayoutPanel
+            this.DoubleBuffered = true;
+            typeof(Control).GetProperty("DoubleBuffered", System.Reflection.BindingFlags.NonPublic | System.Reflection.BindingFlags.Instance)
+                           .SetValue(flpDanhSachSP, true, null);
         }
 
-        private void UC_SanPham_Load(object sender, EventArgs e)
+        // 2. Thay thế hàm LoadDanhSachSanPham cũ bằng hàm này
+        private async Task LoadDanhSachSanPhamAsync()
         {
-            LoadChatLieu();
-            LoadData();
-        }
-        void LoadChatLieu()
-        {
-            using (SqlConnection cn = new SqlConnection(conn))
+            try
             {
-                SqlDataAdapter da = new SqlDataAdapter("SELECT * FROM ChatLieu", cn);
-                DataTable dt = new DataTable();
-                da.Fill(dt);
+                // Tạm dừng vẽ giao diện để chống giật
+                flpDanhSachSP.SuspendLayout();
+                flpDanhSachSP.Controls.Clear();
 
-                cbChatLieu.DataSource = dt;
-                cbChatLieu.DisplayMember = "TenChatLieu";
-                cbChatLieu.ValueMember = "MaChatLieu";
+                // Đẩy việc lấy dữ liệu (cực nặng) xuống chạy ngầm dưới Background Thread
+                var lstSanPham = await Task.Run(() => db.SanPhams.Where(sp => sp.DangKinhDoanh == true).ToList());
+
+                foreach (var sp in lstSanPham)
+                {
+                    UC_ProductCard card = new UC_ProductCard(
+                        sp.MaSanPham,
+                        sp.TenSanPham,
+                        sp.GiaBan ?? 0,
+                        sp.HinhAnh
+                    );
+                    card.Margin = new Padding(15);
+                    flpDanhSachSP.Controls.Add(card);
+                }
+
+                // Bật lại vẽ giao diện (Lúc này 15 thẻ sẽ xuất hiện CÙNG 1 LÚC cực mượt)
+                flpDanhSachSP.ResumeLayout(true);
             }
-        }
-        void LoadData()
-        {
-            using (SqlConnection cn = new SqlConnection(conn))
+            catch (Exception ex)
             {
-                SqlDataAdapter da = new SqlDataAdapter("SELECT * FROM SanPham", cn);
-                DataTable dt = new DataTable();
-                da.Fill(dt);
-                dgvSanPham.DataSource = dt;
+                MessageBox.Show("Lỗi: " + ex.Message);
             }
         }
+
+        private async void UC_SanPham_Load(object sender, EventArgs e)
+        {
+            ApplyRoundedCorners();
+            await LoadDanhSachSanPhamAsync(); // Gọi hàm chạy ngầm
+        }
+
         private void btnThem_Click(object sender, EventArgs e)
         {
-            using (SqlConnection cn = new SqlConnection(conn))
-            {
-                cn.Open();
-                SqlCommand cmd = new SqlCommand("INSERT INTO SanPham(TenSanPham,MaChatLieu,SoLuongTon,GiaNhap,GiaBan,DonViTinh) VALUES(@ten,@cl,@sl,@gn,@gb,@dvt)", cn);
-                cmd.Parameters.AddWithValue("@ten", txtTen.Text);
-                cmd.Parameters.AddWithValue("@cl", cbChatLieu.SelectedValue);
-                cmd.Parameters.AddWithValue("@sl", txtSoLuong.Text);
-                cmd.Parameters.AddWithValue("@gn", txtGiaNhap.Text);
-                cmd.Parameters.AddWithValue("@gb", txtGiaBan.Text);
-                cmd.Parameters.AddWithValue("@dvt", txtDonVi.Text);
-                cmd.ExecuteNonQuery();
-            }
-            LoadData();
+            // Khởi tạo form Thêm Sản Phẩm
+            Forms.frmThemSanPham frm = new Forms.frmThemSanPham();
+
+            // Mở form lên dưới dạng hộp thoại Pop-up (ShowDialog)
+            frm.ShowDialog();
+            // Sau khi form Thêm Sản Phẩm đóng lại, tự động load lại danh sách sản phẩm để cập nhật
+            LoadDanhSachSanPhamAsync();
+        }
+        void UC_SanPham_Resize(object sender, EventArgs e)
+        {
+            ApplyRoundedCorners();
         }
 
-        private void btnSua_Click(object sender, EventArgs e)
+        void ApplyRoundedCorners()
         {
-            using (SqlConnection cn = new SqlConnection(conn))
-            {
-                cn.Open();
-                SqlCommand cmd = new SqlCommand("UPDATE SanPham SET TenSanPham=@ten,MaChatLieu=@cl,SoLuongTon=@sl,GiaNhap=@gn,GiaBan=@gb,DonViTinh=@dvt WHERE MaSanPham=@id", cn);
-                cmd.Parameters.AddWithValue("@id", txtID.Text);
-                cmd.Parameters.AddWithValue("@ten", txtTen.Text);
-                cmd.Parameters.AddWithValue("@cl", cbChatLieu.SelectedValue);
-                cmd.Parameters.AddWithValue("@sl", txtSoLuong.Text);
-                cmd.Parameters.AddWithValue("@gn", txtGiaNhap.Text);
-                cmd.Parameters.AddWithValue("@gb", txtGiaBan.Text);
-                cmd.Parameters.AddWithValue("@dvt", txtDonVi.Text);
-                cmd.ExecuteNonQuery();
-            }
-            LoadData();
+            int controlRadius = 20; // Độ bo tròn (bạn có thể tăng giảm số này)
+
+            // Cắt bo góc cho chính UserControl Sản Phẩm này
+            this.Region = GetRoundedRegion(new Rectangle(0, 0, this.Width, this.Height), controlRadius);
         }
 
-        private void btnXoa_Click(object sender, EventArgs e)
+        Region GetRoundedRegion(Rectangle bounds, int radius)
         {
-            using (SqlConnection cn = new SqlConnection(conn))
-            {
-                cn.Open();
-                SqlCommand cmd = new SqlCommand("DELETE FROM SanPham WHERE MaSanPham=@id", cn);
-                cmd.Parameters.AddWithValue("@id", txtID.Text);
-                cmd.ExecuteNonQuery();
-            }
-            LoadData();
-        }
-
-        private void dgvSanPham_CellClick(object sender, DataGridViewCellEventArgs e)
-        {
-            txtID.Text = dgvSanPham.CurrentRow.Cells["MaSanPham"].Value.ToString();
-            txtTen.Text = dgvSanPham.CurrentRow.Cells["TenSanPham"].Value.ToString();
-            txtSoLuong.Text = dgvSanPham.CurrentRow.Cells["SoLuongTon"].Value.ToString();
-            txtGiaNhap.Text = dgvSanPham.CurrentRow.Cells["GiaNhap"].Value.ToString();
-            txtGiaBan.Text = dgvSanPham.CurrentRow.Cells["GiaBan"].Value.ToString();
-            txtDonVi.Text = dgvSanPham.CurrentRow.Cells["DonViTinh"].Value.ToString();
-            cbChatLieu.SelectedValue = dgvSanPham.CurrentRow.Cells["MaChatLieu"].Value;
-        }
-
-        private void txtSearch_TextChanged(object sender, EventArgs e)
-        {
-            using (SqlConnection cn = new SqlConnection(conn))
-            {
-                SqlDataAdapter da = new SqlDataAdapter("SELECT * FROM SanPham WHERE TenSanPham LIKE N'%'+@k+'%'", cn);
-                da.SelectCommand.Parameters.AddWithValue("@k", txtSearch.Text);
-                DataTable dt = new DataTable();
-                da.Fill(dt);
-                dgvSanPham.DataSource = dt;
-            }
+            var path = new GraphicsPath();
+            int d = radius * 2;
+            path.StartFigure();
+            path.AddArc(bounds.Left, bounds.Top, d, d, 180, 90);
+            path.AddArc(bounds.Right - d, bounds.Top, d, d, 270, 90);
+            path.AddArc(bounds.Right - d, bounds.Bottom - d, d, d, 0, 90);
+            path.AddArc(bounds.Left, bounds.Bottom - d, d, d, 90, 90);
+            path.CloseFigure();
+            return new Region(path);
         }
     }
 }

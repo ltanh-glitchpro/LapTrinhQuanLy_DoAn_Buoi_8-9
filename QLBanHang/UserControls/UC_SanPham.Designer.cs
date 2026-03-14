@@ -42,7 +42,7 @@
             uiLabel1.ForeColor = Color.White;
             uiLabel1.Location = new Point(56, 21);
             uiLabel1.Name = "uiLabel1";
-            uiLabel1.Size = new Size(270, 65);
+            uiLabel1.Size = new Size(245, 50);
             uiLabel1.TabIndex = 0;
             uiLabel1.Text = "SẢN PHẨM";
             // 
@@ -61,7 +61,7 @@
             cboBoLoc.Padding = new Padding(0, 0, 30, 2);
             cboBoLoc.Radius = 20;
             cboBoLoc.RectColor = Color.FromArgb(255, 192, 192);
-            cboBoLoc.Size = new Size(145, 41);
+            cboBoLoc.Size = new Size(207, 41);
             cboBoLoc.SymbolSize = 24;
             cboBoLoc.TabIndex = 1;
             cboBoLoc.Text = "Tất cả";
@@ -76,14 +76,14 @@
             cboTimKiemTheo.ItemHoverColor = Color.FromArgb(155, 200, 255);
             cboTimKiemTheo.Items.AddRange(new object[] { "Tên Sản Phẩm" });
             cboTimKiemTheo.ItemSelectForeColor = Color.FromArgb(235, 243, 255);
-            cboTimKiemTheo.Location = new Point(219, 91);
+            cboTimKiemTheo.Location = new Point(281, 91);
             cboTimKiemTheo.Margin = new Padding(4, 5, 4, 5);
             cboTimKiemTheo.MinimumSize = new Size(63, 0);
             cboTimKiemTheo.Name = "cboTimKiemTheo";
             cboTimKiemTheo.Padding = new Padding(0, 0, 30, 2);
             cboTimKiemTheo.Radius = 20;
             cboTimKiemTheo.RectColor = Color.FromArgb(255, 192, 192);
-            cboTimKiemTheo.Size = new Size(145, 44);
+            cboTimKiemTheo.Size = new Size(164, 44);
             cboTimKiemTheo.SymbolSize = 24;
             cboTimKiemTheo.TabIndex = 2;
             cboTimKiemTheo.Text = "Tên SP";
@@ -108,7 +108,7 @@
             // txtTimKiem
             // 
             txtTimKiem.Font = new Font("Segoe UI", 10.2F, FontStyle.Bold);
-            txtTimKiem.Location = new Point(372, 91);
+            txtTimKiem.Location = new Point(453, 91);
             txtTimKiem.Margin = new Padding(4, 5, 4, 5);
             txtTimKiem.MinimumSize = new Size(1, 16);
             txtTimKiem.Name = "txtTimKiem";
@@ -118,7 +118,7 @@
             txtTimKiem.ShowText = false;
             txtTimKiem.Size = new Size(375, 44);
             txtTimKiem.TabIndex = 4;
-            txtTimKiem.TextAlignment = ContentAlignment.MiddleCenter;
+            txtTimKiem.TextAlignment = ContentAlignment.MiddleLeft;
             txtTimKiem.Watermark = "Tìm Kiếm";
             // 
             // flpDanhSachSP
@@ -144,6 +144,7 @@
             Name = "UC_SanPham";
             Size = new Size(1241, 758);
             Load += UC_SanPham_Load;
+            Resize += UC_SanPham_Resize;
             ResumeLayout(false);
         }
 

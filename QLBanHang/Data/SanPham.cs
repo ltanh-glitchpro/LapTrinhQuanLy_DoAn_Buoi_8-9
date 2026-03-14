@@ -1,5 +1,7 @@
 ﻿using System;
 using System.Collections.Generic;
+using System.ComponentModel.DataAnnotations;
+using System.ComponentModel.DataAnnotations.Schema;
 
 namespace QLBanHang.Data
 {
@@ -9,7 +11,7 @@ namespace QLBanHang.Data
         {
             ChiTietHoaDonBans = new HashSet<ChiTietHoaDonBan>();
         }
-
+        [Key]
         public int MaSanPham { get; set; }
         public string TenSanPham { get; set; }
         public int? MaChatLieu { get; set; }
@@ -18,6 +20,9 @@ namespace QLBanHang.Data
         public decimal? GiaBan { get; set; }
         public string DonViTinh { get; set; }
         public byte[] HinhAnh { get; set; }
+
+        [Column("MaTa")]
+        public string MoTa { get; set; }
         public bool? DangKinhDoanh { get; set; }
 
         public virtual ChatLieu MaChatLieuNavigation { get; set; }

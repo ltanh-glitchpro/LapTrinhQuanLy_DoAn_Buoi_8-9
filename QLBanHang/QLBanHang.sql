@@ -40,6 +40,7 @@ CREATE TABLE SanPham (
     DonViTinh NVARCHAR(50),
     HinhAnh VARBINARY(MAX),
     DangKinhDoanh BIT DEFAULT 1,
+	MaTa NVARCHAR(70),
     CONSTRAINT FK_SanPham_ChatLieu FOREIGN KEY (MaChatLieu) REFERENCES ChatLieu(MaChatLieu)
 );
 
@@ -55,7 +56,8 @@ CREATE TABLE KhachHang (
     MaKhachHang INT IDENTITY(1,1) PRIMARY KEY,
     HoTen NVARCHAR(200) NOT NULL,
     DienThoai NVARCHAR(50),
-    DiemTichLuy INT DEFAULT 0
+    DiemTichLuy INT DEFAULT 0,
+	DiaChi NVARCHAR(50)
 );
 
 CREATE TABLE KhuyenMai (
@@ -230,19 +232,19 @@ INSERT INTO KhachHang (HoTen, DienThoai, DiemTichLuy) VALUES
 
 
 INSERT INTO KhuyenMai VALUES
-('KM01', N'Giảm giá khai trương', 10, '2025-01-01', '2025-01-31'),
-('KM02', N'Khách hàng thân thiết', 15, '2025-02-01', '2025-02-28'),
-('KM03', N'Tết nguyên đán', 20, '2025-01-20', '2025-02-10'),
-('KM04', N'Black Friday', 30, '2025-11-20', '2025-11-30'),
-('KM05', N'Giảm cuối năm', 25, '2025-12-01', '2025-12-31'),
-('KM06', N'Sinh nhật khách hàng', 10, '2025-01-01', '2025-12-31'),
-('KM07', N'Flash Sale', 40, '2025-03-01', '2025-03-05'),
+('KM01', N'Giảm giá khai trương', 10, '2025-01-01', '2030-01-31'),
+('KM02', N'Khách hàng thân thiết', 15, '2025-02-01', '2030-02-28'),
+('KM03', N'Tết nguyên đán', 20, '2025-01-20', '2030-02-10'),
+('KM04', N'Black Friday', 30, '2025-11-20', '2027-11-30'),
+('KM05', N'Giảm cuối năm', 25, '2025-12-01', '2030-12-31'),
+('KM06', N'Sinh nhật khách hàng', 10, '2025-01-01', '2030-12-31'),
+('KM07', N'Flash Sale', 40, '2025-03-01', '2030-03-05'),
 ('KM08', N'Khuyến mãi hè', 15, '2025-06-01', '2025-06-30'),
 ('KM09', N'Back to School', 20, '2025-08-01', '2025-08-31'),
 ('KM10', N'Noel Sale', 30, '2025-12-20', '2025-12-25'),
 ('KM11', N'Sale Online', 10, '2025-04-01', '2025-04-30'),
 ('KM12', N'Giảm giá combo', 12, '2025-05-01', '2025-05-15'),
-('KM13', N'Ưu đãi thành viên VIP', 35, '2025-01-01', '2025-12-31'),
+('KM13', N'Ưu đãi thành viên VIP', 35, '2025-01-01', '2030-12-31'),
 ('KM14', N'Sale giữa tháng', 8, '2025-06-15', '2025-06-20'),
 ('KM15', N'Khuyến mãi cuối tuần', 5, '2025-01-01', '2025-12-31');
 
@@ -266,7 +268,7 @@ VALUES
 
 INSERT INTO HoaDonBan (MaNhanVien, MaKhachHang, MaKhuyenMai, MaHTTT, NgayBan, TongTien)
 VALUES
-(2, 1, 'KM01', 1, '2025-01-05', 270000),
+(2, 1, 'KM13', 1, '2025-01-05', 270000),
 (3, 2, 'KM02', 2, '2025-02-10', 380000),
 (4, 3, NULL, 3, '2025-03-02', 450000),
 (5, 4, 'KM03', 1, '2025-01-25', 520000),

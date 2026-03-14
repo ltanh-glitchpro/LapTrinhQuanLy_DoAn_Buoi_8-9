@@ -142,12 +142,12 @@
             uiPieChart1.Font = new Font("Microsoft Sans Serif", 12F, FontStyle.Regular, GraphicsUnit.Point, 163);
             uiPieChart1.ForeColor = Color.FromArgb(45, 45, 60);
             uiPieChart1.LegendFont = new Font("Microsoft Sans Serif", 9F, FontStyle.Regular, GraphicsUnit.Point, 163);
-            uiPieChart1.Location = new Point(183, 355);
+            uiPieChart1.Location = new Point(183, 258);
             uiPieChart1.MinimumSize = new Size(1, 1);
             uiPieChart1.Name = "uiPieChart1";
             uiPieChart1.Radius = 30;
             uiPieChart1.RectColor = Color.FromArgb(45, 45, 60);
-            uiPieChart1.Size = new Size(862, 375);
+            uiPieChart1.Size = new Size(862, 472);
             uiPieChart1.SubFont = new Font("Microsoft Sans Serif", 9F, FontStyle.Regular, GraphicsUnit.Point, 163);
             uiPieChart1.TabIndex = 6;
             // 

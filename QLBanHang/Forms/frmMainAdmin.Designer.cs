@@ -19,10 +19,9 @@
             uiLedDisplay1 = new Sunny.UI.UILedDisplay();
             btnKhachHang = new Sunny.UI.UISymbolButton();
             btnNhapHang = new Sunny.UI.UISymbolButton();
-            btnTrangChu = new Sunny.UI.UISymbolButton();
+            btnDashborad = new Sunny.UI.UISymbolButton();
             btnNhanVien = new Sunny.UI.UISymbolButton();
             btnHoaDon = new Sunny.UI.UISymbolButton();
-            btnThongKe = new Sunny.UI.UISymbolButton();
             btnSanPham = new Sunny.UI.UISymbolButton();
             btnDangXuat = new Sunny.UI.UISymbolButton();
             btnTaiKhoan = new Sunny.UI.UISymbolButton();
@@ -32,6 +31,7 @@
             monthCalendar1 = new MonthCalendar();
             panelMain = new Panel();
             uC_Dashboard1 = new QLBanHang.UserControls.UC_Dashboard();
+            btnThongKe = new Sunny.UI.UISymbolButton();
             panelMenu.SuspendLayout();
             panelPhai.SuspendLayout();
             panelMain.SuspendLayout();
@@ -43,7 +43,7 @@
             panelMenu.Controls.Add(uiLedDisplay1);
             panelMenu.Controls.Add(btnKhachHang);
             panelMenu.Controls.Add(btnNhapHang);
-            panelMenu.Controls.Add(btnTrangChu);
+            panelMenu.Controls.Add(btnDashborad);
             panelMenu.Controls.Add(btnNhanVien);
             panelMenu.Controls.Add(btnHoaDon);
             panelMenu.Controls.Add(btnThongKe);
@@ -66,13 +66,14 @@
             // uiLedDisplay1
             // 
             uiLedDisplay1.BackColor = Color.FromArgb(30, 30, 35);
+            uiLedDisplay1.CharCount = 13;
             uiLedDisplay1.Font = new Font("Segoe UI", 28.2F, FontStyle.Bold, GraphicsUnit.Point, 163);
             uiLedDisplay1.ForeColor = Color.FromArgb(248, 164, 175);
-            uiLedDisplay1.Location = new Point(39, 41);
+            uiLedDisplay1.Location = new Point(12, 45);
             uiLedDisplay1.Name = "uiLedDisplay1";
             uiLedDisplay1.Padding = new Padding(8, 0, 0, 0);
             uiLedDisplay1.RightToLeft = RightToLeft.No;
-            uiLedDisplay1.Size = new Size(190, 34);
+            uiLedDisplay1.Size = new Size(244, 34);
             uiLedDisplay1.TabIndex = 9;
             uiLedDisplay1.Text = "PHAN MEM BAN HANG";
             // 
@@ -94,6 +95,7 @@
             btnKhachHang.TabIndex = 3;
             btnKhachHang.Text = "KHÁCH HÀNG";
             btnKhachHang.TipsFont = new Font("Microsoft Sans Serif", 9F, FontStyle.Regular, GraphicsUnit.Point, 163);
+            btnKhachHang.Click += btnKhachHang_Click;
             // 
             // btnNhapHang
             // 
@@ -114,25 +116,25 @@
             btnNhapHang.Text = "NHẬP HÀNG";
             btnNhapHang.TipsFont = new Font("Microsoft Sans Serif", 9F, FontStyle.Regular, GraphicsUnit.Point, 163);
             // 
-            // btnTrangChu
+            // btnDashborad
             // 
-            btnTrangChu.BackColor = Color.FromArgb(30, 30, 35);
-            btnTrangChu.FillColor = Color.FromArgb(30, 30, 35);
-            btnTrangChu.FillHoverColor = Color.FromArgb(248, 164, 175);
-            btnTrangChu.Font = new Font("Segoe UI", 10.8F, FontStyle.Bold);
-            btnTrangChu.Location = new Point(0, 129);
-            btnTrangChu.MinimumSize = new Size(1, 1);
-            btnTrangChu.Name = "btnTrangChu";
-            btnTrangChu.Padding = new Padding(12, 0, 0, 0);
-            btnTrangChu.Radius = 30;
-            btnTrangChu.RectColor = Color.FromArgb(30, 30, 35);
-            btnTrangChu.Size = new Size(268, 80);
-            btnTrangChu.Symbol = 61461;
-            btnTrangChu.SymbolSize = 20;
-            btnTrangChu.TabIndex = 0;
-            btnTrangChu.Text = "TRANG CHỦ";
-            btnTrangChu.TipsFont = new Font("Microsoft Sans Serif", 9F, FontStyle.Regular, GraphicsUnit.Point, 163);
-            btnTrangChu.Click += btnTrangChu_Click;
+            btnDashborad.BackColor = Color.FromArgb(30, 30, 35);
+            btnDashborad.FillColor = Color.FromArgb(30, 30, 35);
+            btnDashborad.FillHoverColor = Color.FromArgb(248, 164, 175);
+            btnDashborad.Font = new Font("Segoe UI", 10.8F, FontStyle.Bold);
+            btnDashborad.Location = new Point(0, 129);
+            btnDashborad.MinimumSize = new Size(1, 1);
+            btnDashborad.Name = "btnDashborad";
+            btnDashborad.Padding = new Padding(12, 0, 0, 0);
+            btnDashborad.Radius = 30;
+            btnDashborad.RectColor = Color.FromArgb(30, 30, 35);
+            btnDashborad.Size = new Size(268, 80);
+            btnDashborad.Symbol = 61461;
+            btnDashborad.SymbolSize = 20;
+            btnDashborad.TabIndex = 0;
+            btnDashborad.Text = "DASHBOARD";
+            btnDashborad.TipsFont = new Font("Microsoft Sans Serif", 9F, FontStyle.Regular, GraphicsUnit.Point, 163);
+            btnDashborad.Click += btnTrangChu_Click;
             // 
             // btnNhanVien
             // 
@@ -173,25 +175,6 @@
             btnHoaDon.TipsFont = new Font("Microsoft Sans Serif", 9F, FontStyle.Regular, GraphicsUnit.Point, 163);
             btnHoaDon.Click += btnHoaDon_Click;
             // 
-            // btnThongKe
-            // 
-            btnThongKe.BackColor = Color.FromArgb(30, 30, 35);
-            btnThongKe.FillColor = Color.FromArgb(30, 30, 35);
-            btnThongKe.FillHoverColor = Color.FromArgb(248, 164, 175);
-            btnThongKe.Font = new Font("Segoe UI", 10.8F, FontStyle.Bold);
-            btnThongKe.Location = new Point(0, 539);
-            btnThongKe.MinimumSize = new Size(1, 1);
-            btnThongKe.Name = "btnThongKe";
-            btnThongKe.Padding = new Padding(12, 0, 0, 0);
-            btnThongKe.Radius = 30;
-            btnThongKe.RectColor = Color.FromArgb(30, 30, 35);
-            btnThongKe.Size = new Size(268, 80);
-            btnThongKe.Symbol = 61568;
-            btnThongKe.SymbolSize = 20;
-            btnThongKe.TabIndex = 5;
-            btnThongKe.Text = "THỐNG KÊ";
-            btnThongKe.TipsFont = new Font("Microsoft Sans Serif", 9F, FontStyle.Regular, GraphicsUnit.Point, 163);
-            // 
             // btnSanPham
             // 
             btnSanPham.BackColor = Color.FromArgb(30, 30, 35);
@@ -219,7 +202,7 @@
             btnDangXuat.FillColor = Color.FromArgb(30, 30, 35);
             btnDangXuat.FillHoverColor = Color.FromArgb(248, 164, 175);
             btnDangXuat.Font = new Font("Segoe UI", 10.8F, FontStyle.Bold);
-            btnDangXuat.Location = new Point(0, 873);
+            btnDangXuat.Location = new Point(0, 843);
             btnDangXuat.MinimumSize = new Size(1, 1);
             btnDangXuat.Name = "btnDangXuat";
             btnDangXuat.Padding = new Padding(12, 0, 0, 0);
@@ -259,16 +242,17 @@
             panelPhai.Controls.Add(uiSymbolButtonThoat);
             panelPhai.Controls.Add(monthCalendar1);
             panelPhai.Dock = DockStyle.Right;
-            panelPhai.Location = new Point(1085, 0);
+            panelPhai.ForeColor = Color.FromArgb(30, 30, 35);
+            panelPhai.Location = new Point(1052, 0);
             panelPhai.Name = "panelPhai";
-            panelPhai.Size = new Size(285, 925);
+            panelPhai.Size = new Size(318, 925);
             panelPhai.TabIndex = 2;
             // 
             // uiSymbolButtonThuNho
             // 
             uiSymbolButtonThuNho.FillColor = Color.Transparent;
             uiSymbolButtonThuNho.Font = new Font("Microsoft Sans Serif", 12F, FontStyle.Regular, GraphicsUnit.Point, 163);
-            uiSymbolButtonThuNho.Location = new Point(190, 22);
+            uiSymbolButtonThuNho.Location = new Point(227, 22);
             uiSymbolButtonThuNho.MinimumSize = new Size(1, 1);
             uiSymbolButtonThuNho.Name = "uiSymbolButtonThuNho";
             uiSymbolButtonThuNho.RectColor = Color.Transparent;
@@ -282,7 +266,7 @@
             // 
             uiSymbolButtonThoat.FillColor = Color.Transparent;
             uiSymbolButtonThoat.Font = new Font("Microsoft Sans Serif", 12F, FontStyle.Regular, GraphicsUnit.Point, 163);
-            uiSymbolButtonThoat.Location = new Point(229, 22);
+            uiSymbolButtonThoat.Location = new Point(266, 22);
             uiSymbolButtonThoat.MinimumSize = new Size(1, 1);
             uiSymbolButtonThoat.Name = "uiSymbolButtonThoat";
             uiSymbolButtonThoat.RectColor = Color.Transparent;
@@ -306,7 +290,7 @@
             panelMain.ForeColor = Color.FromArgb(30, 30, 35);
             panelMain.Location = new Point(268, 0);
             panelMain.Name = "panelMain";
-            panelMain.Size = new Size(817, 925);
+            panelMain.Size = new Size(784, 925);
             panelMain.TabIndex = 3;
             // 
             // uC_Dashboard1
@@ -318,9 +302,29 @@
             uC_Dashboard1.Size = new Size(1258, 819);
             uC_Dashboard1.TabIndex = 0;
             // 
+            // btnThongKe
+            // 
+            btnThongKe.BackColor = Color.FromArgb(30, 30, 35);
+            btnThongKe.FillColor = Color.FromArgb(30, 30, 35);
+            btnThongKe.FillHoverColor = Color.FromArgb(248, 164, 175);
+            btnThongKe.Font = new Font("Segoe UI", 10.8F, FontStyle.Bold);
+            btnThongKe.Location = new Point(0, 539);
+            btnThongKe.MinimumSize = new Size(1, 1);
+            btnThongKe.Name = "btnThongKe";
+            btnThongKe.Padding = new Padding(12, 0, 0, 0);
+            btnThongKe.Radius = 30;
+            btnThongKe.RectColor = Color.FromArgb(30, 30, 35);
+            btnThongKe.Size = new Size(268, 80);
+            btnThongKe.Symbol = 61568;
+            btnThongKe.SymbolSize = 20;
+            btnThongKe.TabIndex = 5;
+            btnThongKe.Text = "THỐNG KÊ";
+            btnThongKe.TipsFont = new Font("Microsoft Sans Serif", 9F, FontStyle.Regular, GraphicsUnit.Point, 163);
+            // 
             // frmMainAdmin
             // 
             AllowShowTitle = false;
+            BackColor = Color.FromArgb(30, 30, 35);
             ClientSize = new Size(1370, 925);
             Controls.Add(panelMain);
             Controls.Add(panelPhai);
@@ -342,12 +346,11 @@
 
 
         private Sunny.UI.UIPanel panelMenu;
-        private Sunny.UI.UISymbolButton btnTrangChu;
+        private Sunny.UI.UISymbolButton btnDashborad;
         private Sunny.UI.UISymbolButton btnHoaDon;
         private Sunny.UI.UISymbolButton btnSanPham;
         private Sunny.UI.UISymbolButton btnKhachHang;
         private Sunny.UI.UISymbolButton btnNhapHang;
-        private Sunny.UI.UISymbolButton btnThongKe;
         private Sunny.UI.UISymbolButton btnNhanVien;
         private Sunny.UI.UISymbolButton btnTaiKhoan;
         private Sunny.UI.UISymbolButton btnDangXuat;
@@ -358,5 +361,6 @@
         private Sunny.UI.UILedDisplay uiLedDisplay1;
         private Sunny.UI.UISymbolButton uiSymbolButtonThuNho;
         private Sunny.UI.UISymbolButton uiSymbolButtonThoat;
+        private Sunny.UI.UISymbolButton btnThongKe;
     }
 }

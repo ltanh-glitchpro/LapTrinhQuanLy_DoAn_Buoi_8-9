@@ -1,5 +1,6 @@
 ﻿using System;
 using System.Collections.Generic;
+using System.ComponentModel.DataAnnotations.Schema;
 
 namespace QLBanHang.Data
 {
@@ -9,6 +10,7 @@ namespace QLBanHang.Data
         public int MaSanPham { get; set; }
         public int SoLuong { get; set; }
         public decimal DonGiaBan { get; set; }
+        [DatabaseGenerated(DatabaseGeneratedOption.Computed)]
         public decimal? ThanhTien { get; set; }
 
         public virtual HoaDonBan MaHoaDonNavigation { get; set; }

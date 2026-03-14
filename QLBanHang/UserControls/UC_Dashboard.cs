@@ -34,20 +34,74 @@ namespace QLBanHang.UserControls
                 {
                     await cn.OpenAsync(); // Mở kết nối ngầm
 
-                    // ===== Số đơn =====
+                    // ===== 1. Số đơn =====
                     SqlCommand cmd1 = new SqlCommand("SELECT COUNT(*) FROM HoaDonBan", cn);
-                    var kq1 = await cmd1.ExecuteScalarAsync(); // Truy vấn ngầm
+                    var kq1 = await cmd1.ExecuteScalarAsync();
                     lblSoDon.Text = kq1?.ToString() ?? "0";
 
-                    // ===== Doanh thu =====
+                    // ===== 2. Doanh thu =====
                     SqlCommand cmd2 = new SqlCommand("SELECT ISNULL(SUM(TongTien),0) FROM HoaDonBan", cn);
-                    var kq2 = await cmd2.ExecuteScalarAsync(); // Truy vấn ngầm
+                    var kq2 = await cmd2.ExecuteScalarAsync();
                     lblDoanhThu.Text = string.Format("{0:N0} VNĐ", kq2 ?? 0);
 
-                    // ===== Sản phẩm =====
+                    // ===== 3. Sản phẩm =====
                     SqlCommand cmd3 = new SqlCommand("SELECT ISNULL(SUM(SoLuong),0) FROM ChiTietHoaDonBan", cn);
-                    var kq3 = await cmd3.ExecuteScalarAsync(); // Truy vấn ngầm
+                    var kq3 = await cmd3.ExecuteScalarAsync();
                     lblSoSP.Text = kq3?.ToString() ?? "0";
+
+                    // ===== 4. BIỂU ĐỒ TRÒN: TOP 5 SẢN PHẨM BÁN CHẠY NHẤT =====
+                    string queryChart = @"
+                        SELECT TOP 5 SP.TenSanPham, SUM(CT.SoLuong) as SoLuongBan
+                        FROM ChiTietHoaDonBan CT
+                        JOIN SanPham SP ON CT.MaSanPham = SP.MaSanPham
+                        GROUP BY SP.TenSanPham
+                        ORDER BY SoLuongBan DESC";
+
+                    SqlCommand cmdChart = new SqlCommand(queryChart, cn);
+                    using (SqlDataReader reader = await cmdChart.ExecuteReaderAsync())
+                    {
+                        var option = new UIPieOption();
+
+                        // Cấu hình tiêu đề biểu đồ
+                        option.Title = new UITitle();
+                        option.Title.Text = "TOP 5 SẢN PHẨM BÁN CHẠY NHẤT";
+                        option.Title.SubText = "Tính theo số lượng đã bán";
+                        option.Title.Left = UILeftAlignment.Center;
+
+                        // Cấu hình chú thích (Legend)
+                        option.Legend = new UILegend();
+                        option.Legend.Orient = UIOrient.Horizontal;
+                        option.Legend.Top = UITopAlignment.Bottom;
+                        option.Legend.Left = UILeftAlignment.Center;
+
+                        // Cấu hình Series (Dữ liệu từng miếng bánh)
+                        var series = new UIPieSeries();
+                        series.Name = "Số lượng";
+                        series.Center = new UICenter(50, 50);
+                        series.Radius = 60;
+                        series.Label.Show = true;
+
+                        bool hasData = false;
+                        while (await reader.ReadAsync())
+                        {
+                            hasData = true;
+                            string tenSP = reader["TenSanPham"].ToString();
+                            int soLuong = Convert.ToInt32(reader["SoLuongBan"]);
+
+                            // 1. Thêm data vào miếng bánh
+                            series.AddData(tenSP, soLuong);
+
+                            // 2. DÒNG QUAN TRỌNG ĐỂ FIX LỖI: Thêm tên vào danh sách chú thích
+                            option.Legend.AddData(tenSP);
+                        }
+
+                        if (hasData)
+                        {
+                            option.Series.Clear();
+                            option.Series.Add(series);
+                            uiPieChart1.SetOption(option); // Render lên UI
+                        }
+                    }
                 }
             }
             catch (Exception ex)

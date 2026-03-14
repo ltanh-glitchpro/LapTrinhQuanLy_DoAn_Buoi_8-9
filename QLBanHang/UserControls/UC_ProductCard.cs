@@ -22,6 +22,9 @@ namespace QLBanHang.UserControls
             lblTenSP.Text = tenSP;
             lblGiaBan.Text = string.Format("{0:N0} VNĐ", giaBan);
 
+            // [Rất quan trọng] Lưu ngầm Mã SP vào thuộc tính Tag của chính cái Card này
+            this.Tag = maSP;
+
             try
             {
                 if (hinhAnhData != null && hinhAnhData.Length > 0)
@@ -40,7 +43,25 @@ namespace QLBanHang.UserControls
             catch (Exception)
             {
                 // Nếu load ảnh lỗi (do data rác), bỏ qua và tô màu đỏ để nhận diện
-                pictureBox1.BackColor = Color.LightCoral; 
+                pictureBox1.BackColor = Color.LightCoral;
+            }
+        }
+        // =========================================================
+        // HÀM ĐỔI MÀU THẺ CARD KHI ĐƯỢC CLICK CHUỘT (SELECTION)
+        // =========================================================
+        public void SetSelection(bool isSelected)
+        {
+            if (isSelected)
+            {
+                // Màu hồng nhạt (Giống màu nút Thêm và tông màu của đồ án)
+                uiPanel1.BackColor = Color.FromArgb(255, 170, 190);
+                uiPanel1.RectColor = Color.Red; // Đổi màu viền
+            }
+            else
+            {
+                // Trả về màu nền đen xám gốc
+                uiPanel1.BackColor = Color.FromArgb(45, 45, 60);
+                uiPanel1.RectColor = Color.White;
             }
         }
     }

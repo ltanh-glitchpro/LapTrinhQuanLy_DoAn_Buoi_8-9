@@ -53,7 +53,7 @@ namespace QLBanHang.Forms
                 if (hd != null)
                 {
                     // Đổ dữ liệu lên các Label
-                    lblMaHD.Text = "Mã hóa đơn: HD" + hd.MaHoaDon.ToString("D5");
+                    lblMaHD.Text = "Mã hóa đơn: HD" + hd.MaHoaDon.ToString("D4");
                     lblKhachHang.Text = "Khách hàng: " + (hd.MaKhachHangNavigation?.HoTen ?? "Khách vãng lai");
                     lblNhanVien.Text = "Nhân viên: " + (hd.MaNhanVienNavigation?.HoTen ?? "");
                     lblNgayBan.Text = "Ngày bán: " + hd.NgayBan?.ToString("dd/MM/yyyy HH:mm");

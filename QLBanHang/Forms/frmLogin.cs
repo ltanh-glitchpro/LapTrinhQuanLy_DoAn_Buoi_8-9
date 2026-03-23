@@ -5,6 +5,8 @@ using System.Drawing;
 using System.Reflection;
 using System.Threading.Tasks;
 using System.Windows.Forms;
+using Microsoft.EntityFrameworkCore; // [ĐÃ THÊM] Bắt buộc phải có để dùng .Include()
+using System.Linq;
 
 namespace QLBanHang.Forms
 {
@@ -44,8 +46,12 @@ namespace QLBanHang.Forms
             {
                 using (var db = new QLBHDbContext())
                 {
-                    // Tìm tài khoản trong Database
+                    // [ĐÃ SỬA] Bỏ đoạn check (int) đi vì giờ ta dùng chữ 'admin', 'nhanvien'
+
+                    // [ĐÃ SỬA] Tìm tài khoản theo TenDangNhap và nối bảng để lấy Tên thật + Chức vụ
                     var taiKhoan = db.TaiKhoans
+                                     .Include(tk => tk.MaNhanVienNavigation)
+                                     .ThenInclude(nv => nv.MaChucVuNavigation)
                                      .FirstOrDefault(tk => tk.TenDangNhap == tenDangNhap && tk.MatKhau == matKhau);
 
                     // Trả con chuột về bình thường sau khi tìm xong
@@ -73,22 +79,30 @@ namespace QLBanHang.Forms
                         return;
                     }
 
-                    // 4. ĐĂNG NHẬP THÀNH CÔNG -> HIỆU ỨNG ĐẸP
-                    // Hiện thông báo trượt màu xanh
-                    this.ShowSuccessTip($"Chào mừng {taiKhoan.TenDangNhap} quay trở lại!");
+                    // =========================================================
+                    // 4. NẠP DỮ LIỆU VÀO FRMMAIN & HIỂN THỊ LỜI CHÀO
+                    // =========================================================
+                    string tenThat = taiKhoan.MaNhanVienNavigation?.HoTen ?? "Unknown";
+                    string chucVu = taiKhoan.MaNhanVienNavigation?.MaChucVuNavigation?.TenChucVu ?? "Nhân viên";
 
-                    // Đợi 0.5 giây cho người dùng đọc thông báo rồi mới chuyển trang (Tạo cảm giác mượt mà)
+                    // TÁCH RIÊNG 2 BIẾN TRUYỀN VÀO FRMMAIN
+                    Forms.frmMain.MaNhanVienDangNhap = taiKhoan.MaNhanVien;
+                    Forms.frmMain.TenNhanVienDangNhap = tenThat;    // Chỉ truyền Tên
+                    Forms.frmMain.QuyenHanDangNhap = chucVu;        // Chỉ truyền Quyền/Chức vụ
+
+                    // Hiện thông báo trượt màu xanh
+                    this.ShowSuccessTip($"Chào mừng {tenThat} quay trở lại!");
+
+                    // Đợi 0.5 giây cho người dùng đọc thông báo rồi mới chuyển trang
                     System.Threading.Thread.Sleep(500);
 
                     // --- MỞ FORM CHÍNH (DASHBOARD) ---
-                    // Bạn nhớ bỏ comment 3 dòng dưới khi đã tạo frmMain nhé
+                    frmMain f = new frmMain();
+                    this.Hide(); // Ẩn form đăng nhập
+                    f.ShowDialog(); // Hiện form chính
 
-                     frmMainAdmin f = new frmMainAdmin();
-                     this.Hide(); // Ẩn form đăng nhập
-                     f.ShowDialog(); // Hiện form chính
-
-                    // Khi tắt form chính thì hiện lại form đăng nhập (hoặc thoát luôn tùy bạn)
-                     this.Show(); 
+                    // Khi tắt form chính thì hiện lại form đăng nhập
+                    this.Show();
                 }
             }
             catch (Exception ex)
@@ -250,7 +264,8 @@ namespace QLBanHang.Forms
         }
 
         private void uitxtDangNhap_KeyPress(object sender, KeyPressEventArgs e)
-        {// Chặn dấu cách và ký tự đặc biệt
+        {
+            // Chặn dấu cách và ký tự đặc biệt
             if (!char.IsLetterOrDigit(e.KeyChar) && !char.IsControl(e.KeyChar))
             {
                 e.Handled = true; // Ngăn không cho ký tự xuất hiện
@@ -281,7 +296,7 @@ namespace QLBanHang.Forms
         private void uiLinklblDangKy_Click(object sender, EventArgs e)
         {
             //frmDangKy f = new frmDangKy();
-           // f.ShowDialog();
+            // f.ShowDialog();
         }
     }
 }

@@ -1,310 +1,379 @@
-﻿namespace QLBanHang.UserControls
+﻿using System.Drawing;
+using System.Windows.Forms;
+
+namespace QLBanHang.UserControls
 {
     partial class UC_DonHang
     {
-        private Sunny.UI.UILabel lblTongDon;
-        private Sunny.UI.UILabel lblTongDoanhThu;
         private System.ComponentModel.IContainer components = null;
-        private Sunny.UI.UILabel lblTitle;
-        private Sunny.UI.UIComboBox cbTimKiem;
-        private Sunny.UI.UITextBox txtTimKiem;
-        private Sunny.UI.UIButton btnTao;
-        private Sunny.UI.UIPanel panelContainer;
-        private Sunny.UI.UIDropDownStyle comboBoxStyle;
 
         protected override void Dispose(bool disposing)
         {
-            if (disposing && (components != null))
-                components.Dispose();
+            if (disposing && (components != null)) components.Dispose();
             base.Dispose(disposing);
         }
 
         private void InitializeComponent()
         {
-            DataGridViewCellStyle dataGridViewCellStyle1 = new DataGridViewCellStyle();
-            DataGridViewCellStyle dataGridViewCellStyle2 = new DataGridViewCellStyle();
-            DataGridViewCellStyle dataGridViewCellStyle3 = new DataGridViewCellStyle();
-            DataGridViewCellStyle dataGridViewCellStyle4 = new DataGridViewCellStyle();
-            DataGridViewCellStyle dataGridViewCellStyle5 = new DataGridViewCellStyle();
+            DataGridViewCellStyle dataGridViewCellStyle6 = new DataGridViewCellStyle();
+            DataGridViewCellStyle dataGridViewCellStyle7 = new DataGridViewCellStyle();
+            DataGridViewCellStyle dataGridViewCellStyle8 = new DataGridViewCellStyle();
+            DataGridViewCellStyle dataGridViewCellStyle9 = new DataGridViewCellStyle();
+            DataGridViewCellStyle dataGridViewCellStyle10 = new DataGridViewCellStyle();
+            lblTitle = new Sunny.UI.UILabel();
             lblTongDon = new Sunny.UI.UILabel();
             lblTongDoanhThu = new Sunny.UI.UILabel();
-            lblTitle = new Sunny.UI.UILabel();
             cbTimKiem = new Sunny.UI.UIComboBox();
             txtTimKiem = new Sunny.UI.UITextBox();
-            btnTao = new Sunny.UI.UIButton();
+            btnTao = new Sunny.UI.UISymbolButton();
+            btnXoa = new Sunny.UI.UISymbolButton();
+            btnNhapExcel = new Sunny.UI.UISymbolButton();
+            btnXuatExcel = new Sunny.UI.UISymbolButton();
             panelContainer = new Sunny.UI.UIPanel();
             dgvHoaDon = new Sunny.UI.UIDataGridView();
-            dataGridViewTextBoxColumn1 = new DataGridViewTextBoxColumn();
-            dataGridViewTextBoxColumn2 = new DataGridViewTextBoxColumn();
-            dataGridViewTextBoxColumn3 = new DataGridViewTextBoxColumn();
-            dataGridViewTextBoxColumn4 = new DataGridViewTextBoxColumn();
-            dataGridViewTextBoxColumn5 = new DataGridViewTextBoxColumn();
-            dataGridViewTextBoxColumn6 = new DataGridViewTextBoxColumn();
-            dataGridViewTextBoxColumn7 = new DataGridViewTextBoxColumn();
-            dataGridViewTextBoxColumn8 = new DataGridViewTextBoxColumn();
-            XemChiTiet = new DataGridViewLinkColumn();
+            colSTT = new DataGridViewTextBoxColumn();
+            colMaHD = new DataGridViewTextBoxColumn();
+            colKhachHang = new DataGridViewTextBoxColumn();
+            colDienThoai = new DataGridViewTextBoxColumn();
+            colNhanVien = new DataGridViewTextBoxColumn();
+            colNgayBan = new DataGridViewTextBoxColumn();
+            colHinhThuc = new DataGridViewTextBoxColumn();
+            colTongTien = new DataGridViewTextBoxColumn();
+            colXemChiTiet = new DataGridViewLinkColumn();
             panelContainer.SuspendLayout();
             ((System.ComponentModel.ISupportInitialize)dgvHoaDon).BeginInit();
             SuspendLayout();
             // 
+            // lblTitle
+            // 
+            lblTitle.BackColor = Color.Transparent;
+            lblTitle.Font = new Font("Segoe UI", 24F, FontStyle.Bold);
+            lblTitle.ForeColor = Color.White;
+            lblTitle.Location = new Point(20, 20);
+            lblTitle.Name = "lblTitle";
+            lblTitle.Size = new Size(323, 50);
+            lblTitle.TabIndex = 10;
+            lblTitle.Text = "\U0001f6d2 ĐƠN HÀNG";
+            // 
             // lblTongDon
             // 
-            lblTongDon.AutoSize = true;
             lblTongDon.BackColor = Color.Transparent;
             lblTongDon.Font = new Font("Segoe UI", 12F, FontStyle.Bold);
-            lblTongDon.ForeColor = Color.Gold;
-            lblTongDon.Location = new Point(40, 680);
+            lblTongDon.ForeColor = Color.FromArgb(255, 170, 190);
+            lblTongDon.Location = new Point(25, 80);
             lblTongDon.Name = "lblTongDon";
-            lblTongDon.Size = new Size(127, 28);
-            lblTongDon.TabIndex = 0;
-            lblTongDon.Text = "Tổng đơn: 0";
+            lblTongDon.Size = new Size(180, 30);
+            lblTongDon.TabIndex = 9;
+            lblTongDon.Text = "Tổng số đơn: 0";
             // 
             // lblTongDoanhThu
             // 
-            lblTongDoanhThu.AutoSize = true;
             lblTongDoanhThu.BackColor = Color.Transparent;
             lblTongDoanhThu.Font = new Font("Segoe UI", 12F, FontStyle.Bold);
-            lblTongDoanhThu.ForeColor = Color.Gold;
-            lblTongDoanhThu.Location = new Point(250, 680);
+            lblTongDoanhThu.ForeColor = Color.LimeGreen;
+            lblTongDoanhThu.Location = new Point(200, 80);
             lblTongDoanhThu.Name = "lblTongDoanhThu";
-            lblTongDoanhThu.Size = new Size(236, 28);
-            lblTongDoanhThu.TabIndex = 1;
-            lblTongDoanhThu.Text = "Tổng doanh thu: 0 VND";
-            // 
-            // lblTitle
-            // 
-            lblTitle.AutoSize = true;
-            lblTitle.BackColor = Color.Transparent;
-            lblTitle.Font = new Font("Segoe UI", 22F, FontStyle.Bold);
-            lblTitle.ForeColor = Color.White;
-            lblTitle.Location = new Point(40, 20);
-            lblTitle.Name = "lblTitle";
-            lblTitle.Size = new Size(226, 50);
-            lblTitle.TabIndex = 2;
-            lblTitle.Text = "ĐƠN HÀNG";
+            lblTongDoanhThu.Size = new Size(300, 30);
+            lblTongDoanhThu.TabIndex = 8;
+            lblTongDoanhThu.Text = "Doanh thu: 0 đ";
             // 
             // cbTimKiem
             // 
-            cbTimKiem.BackColor = Color.FromArgb(45, 45, 60);
+            cbTimKiem.Anchor = AnchorStyles.Top | AnchorStyles.Right;
+            cbTimKiem.BackColor = Color.Transparent;
             cbTimKiem.DataSource = null;
-            cbTimKiem.DropDownStyle = Sunny.UI.UIDropDownStyle.DropDownList;
             cbTimKiem.FillColor = Color.White;
-            cbTimKiem.Font = new Font("Segoe UI", 10.2F, FontStyle.Bold);
-            cbTimKiem.ForeColor = Color.Black;
+            cbTimKiem.Font = new Font("Segoe UI", 12F);
             cbTimKiem.ItemHoverColor = Color.FromArgb(155, 200, 255);
-            cbTimKiem.Items.AddRange(new object[] { "Họ tên" });
+            cbTimKiem.Items.AddRange(new object[] { "Tất cả", "Mã Hóa Đơn", "Tên Khách Hàng", "Điện Thoại", "Thu Ngân", "Ngày Bán", "Thanh Toán", "Tổng Tiền" });
             cbTimKiem.ItemSelectForeColor = Color.FromArgb(235, 243, 255);
-            cbTimKiem.Location = new Point(41, 80);
+            cbTimKiem.Location = new Point(20, 125);
             cbTimKiem.Margin = new Padding(4, 5, 4, 5);
             cbTimKiem.MinimumSize = new Size(63, 0);
             cbTimKiem.Name = "cbTimKiem";
             cbTimKiem.Padding = new Padding(0, 0, 30, 2);
             cbTimKiem.Radius = 15;
-            cbTimKiem.RectColor = Color.FromArgb(255, 150, 170);
-            cbTimKiem.Size = new Size(225, 44);
+            cbTimKiem.Size = new Size(160, 40);
             cbTimKiem.SymbolSize = 24;
-            cbTimKiem.TabIndex = 3;
-            cbTimKiem.Text = "Họ tên";
+            cbTimKiem.TabIndex = 7;
+            cbTimKiem.Text = "Tên Khách Hàng";
             cbTimKiem.TextAlignment = ContentAlignment.MiddleLeft;
             cbTimKiem.Watermark = "";
             // 
             // txtTimKiem
             // 
-            txtTimKiem.Font = new Font("Segoe UI", 10.2F, FontStyle.Bold);
-            txtTimKiem.Location = new Point(300, 80);
+            txtTimKiem.Anchor = AnchorStyles.Top | AnchorStyles.Right;
+            txtTimKiem.BackColor = Color.Transparent;
+            txtTimKiem.Font = new Font("Segoe UI", 12F);
+            txtTimKiem.Location = new Point(190, 125);
             txtTimKiem.Margin = new Padding(4, 5, 4, 5);
             txtTimKiem.MinimumSize = new Size(1, 16);
             txtTimKiem.Name = "txtTimKiem";
             txtTimKiem.Padding = new Padding(5);
-            txtTimKiem.Radius = 15;
-            txtTimKiem.RectColor = Color.FromArgb(255, 150, 170);
+            txtTimKiem.Radius = 20;
             txtTimKiem.ShowText = false;
-            txtTimKiem.Size = new Size(350, 44);
-            txtTimKiem.TabIndex = 4;
+            txtTimKiem.Size = new Size(335, 40);
+            txtTimKiem.Symbol = 61442;
+            txtTimKiem.TabIndex = 6;
             txtTimKiem.TextAlignment = ContentAlignment.MiddleLeft;
-            txtTimKiem.Watermark = "Tìm kiếm";
-            txtTimKiem.TextChanged += txtTimKiem_TextChanged;
+            txtTimKiem.Watermark = "Tìm kiếm (F3)...";
             // 
             // btnTao
             // 
-            btnTao.FillColor = Color.FromArgb(255, 150, 170);
-            btnTao.Font = new Font("Segoe UI", 10.2F, FontStyle.Bold);
+            btnTao.Anchor = AnchorStyles.Top | AnchorStyles.Right;
+            btnTao.BackColor = Color.Transparent;
+            btnTao.FillColor = Color.FromArgb(255, 170, 190);
+            btnTao.Font = new Font("Segoe UI", 12F, FontStyle.Bold);
             btnTao.ForeColor = Color.Black;
-            btnTao.Location = new Point(1105, 80);
+            btnTao.Location = new Point(1050, 125);
             btnTao.MinimumSize = new Size(1, 1);
             btnTao.Name = "btnTao";
             btnTao.Radius = 15;
-            btnTao.RectColor = Color.FromArgb(115, 179, 255);
-            btnTao.Size = new Size(100, 44);
-            btnTao.TabIndex = 5;
-            btnTao.Text = "TẠO";
+            btnTao.Size = new Size(160, 40);
+            btnTao.Symbol = 61543;
+            btnTao.SymbolColor = Color.Black;
+            btnTao.TabIndex = 1;
+            btnTao.Text = "TẠO MỚI (F2)";
             btnTao.TipsFont = new Font("Microsoft Sans Serif", 9F, FontStyle.Regular, GraphicsUnit.Point, 163);
-            btnTao.Click += btnTao_Click;
+            // 
+            // btnXoa
+            // 
+            btnXoa.Anchor = AnchorStyles.Top | AnchorStyles.Right;
+            btnXoa.BackColor = Color.Transparent;
+            btnXoa.FillColor = Color.FromArgb(255, 99, 132);
+            btnXoa.Font = new Font("Segoe UI", 11F, FontStyle.Bold);
+            btnXoa.Location = new Point(912, 125);
+            btnXoa.MinimumSize = new Size(1, 1);
+            btnXoa.Name = "btnXoa";
+            btnXoa.Radius = 15;
+            btnXoa.Size = new Size(110, 40);
+            btnXoa.Symbol = 61460;
+            btnXoa.TabIndex = 3;
+            btnXoa.Text = "Xóa";
+            btnXoa.TipsFont = new Font("Microsoft Sans Serif", 9F, FontStyle.Regular, GraphicsUnit.Point, 163);
+            // 
+            // btnNhapExcel
+            // 
+            btnNhapExcel.Anchor = AnchorStyles.Top | AnchorStyles.Right;
+            btnNhapExcel.BackColor = Color.Transparent;
+            btnNhapExcel.FillColor = Color.FromArgb(54, 162, 235);
+            btnNhapExcel.Font = new Font("Segoe UI", 11F, FontStyle.Bold);
+            btnNhapExcel.Location = new Point(660, 125);
+            btnNhapExcel.MinimumSize = new Size(1, 1);
+            btnNhapExcel.Name = "btnNhapExcel";
+            btnNhapExcel.Radius = 15;
+            btnNhapExcel.Size = new Size(120, 40);
+            btnNhapExcel.Symbol = 61563;
+            btnNhapExcel.TabIndex = 5;
+            btnNhapExcel.Text = "Nhập";
+            btnNhapExcel.TipsFont = new Font("Microsoft Sans Serif", 9F, FontStyle.Regular, GraphicsUnit.Point, 163);
+            // 
+            // btnXuatExcel
+            // 
+            btnXuatExcel.Anchor = AnchorStyles.Top | AnchorStyles.Right;
+            btnXuatExcel.BackColor = Color.Transparent;
+            btnXuatExcel.FillColor = Color.FromArgb(255, 159, 64);
+            btnXuatExcel.Font = new Font("Segoe UI", 11F, FontStyle.Bold);
+            btnXuatExcel.Location = new Point(786, 125);
+            btnXuatExcel.MinimumSize = new Size(1, 1);
+            btnXuatExcel.Name = "btnXuatExcel";
+            btnXuatExcel.Radius = 15;
+            btnXuatExcel.Size = new Size(120, 40);
+            btnXuatExcel.Symbol = 61899;
+            btnXuatExcel.TabIndex = 4;
+            btnXuatExcel.Text = "Xuất";
+            btnXuatExcel.TipsFont = new Font("Microsoft Sans Serif", 9F, FontStyle.Regular, GraphicsUnit.Point, 163);
             // 
             // panelContainer
             // 
+            panelContainer.Anchor = AnchorStyles.Top | AnchorStyles.Bottom | AnchorStyles.Left | AnchorStyles.Right;
             panelContainer.Controls.Add(dgvHoaDon);
-            panelContainer.FillColor = Color.White;
+            panelContainer.FillColor = Color.FromArgb(45, 45, 60);
             panelContainer.Font = new Font("Microsoft Sans Serif", 12F, FontStyle.Regular, GraphicsUnit.Point, 163);
-            panelContainer.Location = new Point(40, 140);
+            panelContainer.Location = new Point(20, 180);
             panelContainer.Margin = new Padding(4, 5, 4, 5);
             panelContainer.MinimumSize = new Size(1, 1);
             panelContainer.Name = "panelContainer";
-            panelContainer.Radius = 20;
-            panelContainer.Size = new Size(1165, 520);
-            panelContainer.TabIndex = 6;
+            panelContainer.Radius = 25;
+            panelContainer.RectColor = Color.FromArgb(45, 45, 60);
+            panelContainer.Size = new Size(1190, 550);
+            panelContainer.TabIndex = 0;
             panelContainer.Text = null;
             panelContainer.TextAlignment = ContentAlignment.MiddleCenter;
             // 
             // dgvHoaDon
             // 
-            dataGridViewCellStyle1.BackColor = Color.FromArgb(235, 243, 255);
-            dgvHoaDon.AlternatingRowsDefaultCellStyle = dataGridViewCellStyle1;
-            dgvHoaDon.BackgroundColor = Color.White;
-            dgvHoaDon.BorderStyle = BorderStyle.None;
+            dgvHoaDon.AllowUserToAddRows = false;
+            dgvHoaDon.AllowUserToDeleteRows = false;
+            dgvHoaDon.AllowUserToResizeRows = false;
+            dataGridViewCellStyle6.BackColor = Color.FromArgb(235, 243, 255);
+            dgvHoaDon.AlternatingRowsDefaultCellStyle = dataGridViewCellStyle6;
+            dgvHoaDon.BackgroundColor = Color.FromArgb(45, 45, 60);
             dgvHoaDon.ColumnHeadersBorderStyle = DataGridViewHeaderBorderStyle.Single;
-            dataGridViewCellStyle2.Alignment = DataGridViewContentAlignment.MiddleCenter;
-            dataGridViewCellStyle2.BackColor = Color.White;
-            dataGridViewCellStyle2.Font = new Font("Segoe UI", 10F, FontStyle.Bold);
-            dataGridViewCellStyle2.ForeColor = Color.White;
-            dataGridViewCellStyle2.SelectionBackColor = SystemColors.Highlight;
-            dataGridViewCellStyle2.SelectionForeColor = SystemColors.HighlightText;
-            dataGridViewCellStyle2.WrapMode = DataGridViewTriState.True;
-            dgvHoaDon.ColumnHeadersDefaultCellStyle = dataGridViewCellStyle2;
+            dataGridViewCellStyle7.Alignment = DataGridViewContentAlignment.MiddleCenter;
+            dataGridViewCellStyle7.BackColor = Color.FromArgb(80, 160, 255);
+            dataGridViewCellStyle7.Font = new Font("Microsoft Sans Serif", 12F, FontStyle.Regular, GraphicsUnit.Point, 163);
+            dataGridViewCellStyle7.ForeColor = Color.White;
+            dataGridViewCellStyle7.SelectionBackColor = SystemColors.Highlight;
+            dataGridViewCellStyle7.SelectionForeColor = SystemColors.HighlightText;
+            dataGridViewCellStyle7.WrapMode = DataGridViewTriState.True;
+            dgvHoaDon.ColumnHeadersDefaultCellStyle = dataGridViewCellStyle7;
             dgvHoaDon.ColumnHeadersHeight = 32;
-            dgvHoaDon.Columns.AddRange(new DataGridViewColumn[] { dataGridViewTextBoxColumn1, dataGridViewTextBoxColumn2, dataGridViewTextBoxColumn3, dataGridViewTextBoxColumn4, dataGridViewTextBoxColumn5, dataGridViewTextBoxColumn6, dataGridViewTextBoxColumn7, dataGridViewTextBoxColumn8, XemChiTiet });
-            dataGridViewCellStyle3.Alignment = DataGridViewContentAlignment.MiddleLeft;
-            dataGridViewCellStyle3.BackColor = SystemColors.Window;
-            dataGridViewCellStyle3.Font = new Font("Microsoft Sans Serif", 12F, FontStyle.Regular, GraphicsUnit.Point, 163);
-            dataGridViewCellStyle3.ForeColor = Color.FromArgb(48, 48, 48);
-            dataGridViewCellStyle3.SelectionBackColor = SystemColors.Highlight;
-            dataGridViewCellStyle3.SelectionForeColor = SystemColors.HighlightText;
-            dataGridViewCellStyle3.WrapMode = DataGridViewTriState.False;
-            dgvHoaDon.DefaultCellStyle = dataGridViewCellStyle3;
+            dgvHoaDon.ColumnHeadersHeightSizeMode = DataGridViewColumnHeadersHeightSizeMode.DisableResizing;
+            dgvHoaDon.Columns.AddRange(new DataGridViewColumn[] { colSTT, colMaHD, colKhachHang, colDienThoai, colNhanVien, colNgayBan, colHinhThuc, colTongTien, colXemChiTiet });
+            dataGridViewCellStyle8.Alignment = DataGridViewContentAlignment.MiddleLeft;
+            dataGridViewCellStyle8.BackColor = SystemColors.Window;
+            dataGridViewCellStyle8.Font = new Font("Microsoft Sans Serif", 12F, FontStyle.Regular, GraphicsUnit.Point, 163);
+            dataGridViewCellStyle8.ForeColor = Color.FromArgb(48, 48, 48);
+            dataGridViewCellStyle8.SelectionBackColor = SystemColors.Highlight;
+            dataGridViewCellStyle8.SelectionForeColor = SystemColors.HighlightText;
+            dataGridViewCellStyle8.WrapMode = DataGridViewTriState.False;
+            dgvHoaDon.DefaultCellStyle = dataGridViewCellStyle8;
             dgvHoaDon.Dock = DockStyle.Fill;
             dgvHoaDon.EnableHeadersVisualStyles = false;
             dgvHoaDon.Font = new Font("Microsoft Sans Serif", 12F, FontStyle.Regular, GraphicsUnit.Point, 163);
-            dgvHoaDon.GridColor = Color.FromArgb(255, 150, 170);
+            dgvHoaDon.GridColor = Color.FromArgb(80, 160, 255);
             dgvHoaDon.Location = new Point(0, 0);
             dgvHoaDon.Name = "dgvHoaDon";
+            dgvHoaDon.ReadOnly = true;
             dgvHoaDon.RowHeadersBorderStyle = DataGridViewHeaderBorderStyle.Single;
-            dataGridViewCellStyle4.Alignment = DataGridViewContentAlignment.MiddleLeft;
-            dataGridViewCellStyle4.BackColor = Color.FromArgb(235, 243, 255);
-            dataGridViewCellStyle4.Font = new Font("Microsoft Sans Serif", 12F, FontStyle.Regular, GraphicsUnit.Point, 163);
-            dataGridViewCellStyle4.ForeColor = Color.FromArgb(48, 48, 48);
-            dataGridViewCellStyle4.SelectionBackColor = Color.FromArgb(80, 160, 255);
-            dataGridViewCellStyle4.SelectionForeColor = Color.White;
-            dataGridViewCellStyle4.WrapMode = DataGridViewTriState.True;
-            dgvHoaDon.RowHeadersDefaultCellStyle = dataGridViewCellStyle4;
+            dataGridViewCellStyle9.Alignment = DataGridViewContentAlignment.MiddleLeft;
+            dataGridViewCellStyle9.BackColor = Color.FromArgb(235, 243, 255);
+            dataGridViewCellStyle9.Font = new Font("Microsoft Sans Serif", 12F, FontStyle.Regular, GraphicsUnit.Point, 163);
+            dataGridViewCellStyle9.ForeColor = Color.FromArgb(48, 48, 48);
+            dataGridViewCellStyle9.SelectionBackColor = Color.FromArgb(80, 160, 255);
+            dataGridViewCellStyle9.SelectionForeColor = Color.White;
+            dataGridViewCellStyle9.WrapMode = DataGridViewTriState.True;
+            dgvHoaDon.RowHeadersDefaultCellStyle = dataGridViewCellStyle9;
+            dgvHoaDon.RowHeadersVisible = false;
             dgvHoaDon.RowHeadersWidth = 51;
-            dataGridViewCellStyle5.BackColor = Color.White;
-            dataGridViewCellStyle5.Font = new Font("Microsoft Sans Serif", 12F, FontStyle.Regular, GraphicsUnit.Point, 163);
-            dgvHoaDon.RowsDefaultCellStyle = dataGridViewCellStyle5;
-            dgvHoaDon.RowTemplate.Height = 35;
+            dataGridViewCellStyle10.BackColor = Color.White;
+            dataGridViewCellStyle10.Font = new Font("Microsoft Sans Serif", 12F, FontStyle.Regular, GraphicsUnit.Point, 163);
+            dgvHoaDon.RowsDefaultCellStyle = dataGridViewCellStyle10;
             dgvHoaDon.SelectedIndex = -1;
-            dgvHoaDon.Size = new Size(1165, 520);
+            dgvHoaDon.Size = new Size(1190, 550);
             dgvHoaDon.StripeOddColor = Color.FromArgb(235, 243, 255);
-            dgvHoaDon.TabIndex = 1;
-            dgvHoaDon.CellContentClick += dgvHoaDon_CellContentClick;
-            dgvHoaDon.CellDoubleClick += dgvHoaDon_CellDoubleClick;
-            dgvHoaDon.CellMouseClick += dgvHoaDon_CellMouseClick;
-            dgvHoaDon.KeyDown += dgvHoaDon_KeyDown;
+            dgvHoaDon.TabIndex = 0;
             // 
-            // dataGridViewTextBoxColumn1
+            // colSTT
             // 
-            dataGridViewTextBoxColumn1.HeaderText = "STT";
-            dataGridViewTextBoxColumn1.MinimumWidth = 6;
-            dataGridViewTextBoxColumn1.Name = "dataGridViewTextBoxColumn1";
-            dataGridViewTextBoxColumn1.Width = 50;
+            colSTT.HeaderText = "STT";
+            colSTT.MinimumWidth = 6;
+            colSTT.Name = "colSTT";
+            colSTT.ReadOnly = true;
+            colSTT.Width = 60;
             // 
-            // dataGridViewTextBoxColumn2
+            // colMaHD
             // 
-            dataGridViewTextBoxColumn2.HeaderText = "Mã HĐ";
-            dataGridViewTextBoxColumn2.MinimumWidth = 6;
-            dataGridViewTextBoxColumn2.Name = "dataGridViewTextBoxColumn2";
-            dataGridViewTextBoxColumn2.Width = 125;
+            colMaHD.HeaderText = "Mã HĐ";
+            colMaHD.MinimumWidth = 6;
+            colMaHD.Name = "colMaHD";
+            colMaHD.ReadOnly = true;
+            colMaHD.Width = 110;
             // 
-            // dataGridViewTextBoxColumn3
+            // colKhachHang
             // 
-            dataGridViewTextBoxColumn3.HeaderText = "Ngày bán";
-            dataGridViewTextBoxColumn3.MinimumWidth = 6;
-            dataGridViewTextBoxColumn3.Name = "dataGridViewTextBoxColumn3";
-            dataGridViewTextBoxColumn3.Width = 125;
+            colKhachHang.AutoSizeMode = DataGridViewAutoSizeColumnMode.Fill;
+            colKhachHang.HeaderText = "Khách Hàng";
+            colKhachHang.MinimumWidth = 6;
+            colKhachHang.Name = "colKhachHang";
+            colKhachHang.ReadOnly = true;
             // 
-            // dataGridViewTextBoxColumn4
+            // colDienThoai
             // 
-            dataGridViewTextBoxColumn4.HeaderText = "Khách hàng";
-            dataGridViewTextBoxColumn4.MinimumWidth = 6;
-            dataGridViewTextBoxColumn4.Name = "dataGridViewTextBoxColumn4";
-            dataGridViewTextBoxColumn4.Width = 125;
+            colDienThoai.HeaderText = "Điện Thoại";
+            colDienThoai.MinimumWidth = 6;
+            colDienThoai.Name = "colDienThoai";
+            colDienThoai.ReadOnly = true;
+            colDienThoai.Width = 130;
             // 
-            // dataGridViewTextBoxColumn5
+            // colNhanVien
             // 
-            dataGridViewTextBoxColumn5.HeaderText = "Nhân viên";
-            dataGridViewTextBoxColumn5.MinimumWidth = 6;
-            dataGridViewTextBoxColumn5.Name = "dataGridViewTextBoxColumn5";
-            dataGridViewTextBoxColumn5.Width = 125;
+            colNhanVien.HeaderText = "Thu Ngân";
+            colNhanVien.MinimumWidth = 6;
+            colNhanVien.Name = "colNhanVien";
+            colNhanVien.ReadOnly = true;
+            colNhanVien.Width = 160;
             // 
-            // dataGridViewTextBoxColumn6
+            // colNgayBan
             // 
-            dataGridViewTextBoxColumn6.HeaderText = "Thanh toán";
-            dataGridViewTextBoxColumn6.MinimumWidth = 6;
-            dataGridViewTextBoxColumn6.Name = "dataGridViewTextBoxColumn6";
-            dataGridViewTextBoxColumn6.Width = 125;
+            colNgayBan.HeaderText = "Ngày Bán";
+            colNgayBan.MinimumWidth = 6;
+            colNgayBan.Name = "colNgayBan";
+            colNgayBan.ReadOnly = true;
+            colNgayBan.Width = 160;
             // 
-            // dataGridViewTextBoxColumn7
+            // colHinhThuc
             // 
-            dataGridViewTextBoxColumn7.HeaderText = "Khuyến mãi";
-            dataGridViewTextBoxColumn7.MinimumWidth = 6;
-            dataGridViewTextBoxColumn7.Name = "dataGridViewTextBoxColumn7";
-            dataGridViewTextBoxColumn7.Width = 125;
+            colHinhThuc.HeaderText = "Thanh Toán";
+            colHinhThuc.MinimumWidth = 6;
+            colHinhThuc.Name = "colHinhThuc";
+            colHinhThuc.ReadOnly = true;
+            colHinhThuc.Width = 130;
             // 
-            // dataGridViewTextBoxColumn8
+            // colTongTien
             // 
-            dataGridViewTextBoxColumn8.HeaderText = "Tổng tiền";
-            dataGridViewTextBoxColumn8.MinimumWidth = 6;
-            dataGridViewTextBoxColumn8.Name = "dataGridViewTextBoxColumn8";
-            dataGridViewTextBoxColumn8.Width = 125;
+            colTongTien.HeaderText = "Tổng Tiền";
+            colTongTien.MinimumWidth = 6;
+            colTongTien.Name = "colTongTien";
+            colTongTien.ReadOnly = true;
+            colTongTien.Width = 140;
             // 
-            // XemChiTiet
+            // colXemChiTiet
             // 
-            XemChiTiet.DataPropertyName = "XemChiTiet";
-            XemChiTiet.HeaderText = "Chi Tiết";
-            XemChiTiet.MinimumWidth = 6;
-            XemChiTiet.Name = "XemChiTiet";
-            XemChiTiet.Width = 125;
+            colXemChiTiet.ActiveLinkColor = Color.White;
+            colXemChiTiet.HeaderText = "Xem Chi Tiết";
+            colXemChiTiet.LinkColor = Color.FromArgb(100, 200, 255);
+            colXemChiTiet.MinimumWidth = 6;
+            colXemChiTiet.Name = "colXemChiTiet";
+            colXemChiTiet.ReadOnly = true;
+            colXemChiTiet.Text = "Xem chi tiết";
+            colXemChiTiet.UseColumnTextForLinkValue = true;
+            colXemChiTiet.Width = 110;
             // 
             // UC_DonHang
             // 
+            AutoScaleMode = AutoScaleMode.None;
             BackColor = Color.FromArgb(45, 45, 60);
-            Controls.Add(cbTimKiem);
-            Controls.Add(lblTongDon);
-            Controls.Add(lblTongDoanhThu);
-            Controls.Add(lblTitle);
-            Controls.Add(txtTimKiem);
-            Controls.Add(btnTao);
             Controls.Add(panelContainer);
+            Controls.Add(btnTao);
+            Controls.Add(btnXoa);
+            Controls.Add(btnXuatExcel);
+            Controls.Add(btnNhapExcel);
+            Controls.Add(txtTimKiem);
+            Controls.Add(cbTimKiem);
+            Controls.Add(lblTongDoanhThu);
+            Controls.Add(lblTongDon);
+            Controls.Add(lblTitle);
             FillColor = Color.FromArgb(45, 45, 60);
-            ForeColor = Color.FromArgb(45, 45, 60);
             Name = "UC_DonHang";
-            Radius = 25;
             RectColor = Color.FromArgb(45, 45, 60);
             Size = new Size(1241, 758);
-            Load += UC_DonHang_Load;
             panelContainer.ResumeLayout(false);
             ((System.ComponentModel.ISupportInitialize)dgvHoaDon).EndInit();
             ResumeLayout(false);
-            PerformLayout();
         }
+
+        private Sunny.UI.UILabel lblTitle;
+        private Sunny.UI.UILabel lblTongDon;
+        private Sunny.UI.UILabel lblTongDoanhThu;
+        private Sunny.UI.UIComboBox cbTimKiem;
+        private Sunny.UI.UITextBox txtTimKiem;
+        private Sunny.UI.UISymbolButton btnTao;
+        private Sunny.UI.UISymbolButton btnXoa;
+        private Sunny.UI.UISymbolButton btnNhapExcel;
+        private Sunny.UI.UISymbolButton btnXuatExcel;
+        private Sunny.UI.UIPanel panelContainer;
         private Sunny.UI.UIDataGridView dgvHoaDon;
-        private DataGridViewTextBoxColumn dataGridViewTextBoxColumn1;
-        private DataGridViewTextBoxColumn dataGridViewTextBoxColumn2;
-        private DataGridViewTextBoxColumn dataGridViewTextBoxColumn3;
-        private DataGridViewTextBoxColumn dataGridViewTextBoxColumn4;
-        private DataGridViewTextBoxColumn dataGridViewTextBoxColumn5;
-        private DataGridViewTextBoxColumn dataGridViewTextBoxColumn6;
-        private DataGridViewTextBoxColumn dataGridViewTextBoxColumn7;
-        private DataGridViewTextBoxColumn dataGridViewTextBoxColumn8;
-        private DataGridViewLinkColumn XemChiTiet;
+
+        private DataGridViewTextBoxColumn colSTT;
+        private DataGridViewTextBoxColumn colMaHD;
+        private DataGridViewTextBoxColumn colKhachHang;
+        private DataGridViewTextBoxColumn colDienThoai;
+        private DataGridViewTextBoxColumn colNhanVien;
+        private DataGridViewTextBoxColumn colNgayBan;
+        private DataGridViewTextBoxColumn colHinhThuc;
+        private DataGridViewTextBoxColumn colTongTien;
+        private DataGridViewLinkColumn colXemChiTiet;
     }
 }

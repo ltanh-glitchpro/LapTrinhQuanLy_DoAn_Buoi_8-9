@@ -20,7 +20,7 @@ namespace QLBanHang.Forms
         {
             InitializeComponent();
             // 1. Tự động sinh Số Hóa Đơn ngẫu nhiên theo thời gian thực
-            txtSoHoaDon.Text = "(Tự động sinh)";
+            txtSoHoaDon.Text = "(Mã Tự động sinh)";
             txtSoHoaDon.ReadOnly = true; // Khóa không cho sửa tay
 
             // 2. Cho phép gõ chữ vào cbKhachHang thay vì chỉ được chọn
@@ -48,6 +48,8 @@ namespace QLBanHang.Forms
                 cbNhanVien.DisplayMember = "HoTen";
                 cbNhanVien.ValueMember = "MaNhanVien";
                 cbNhanVien.SelectedIndex = -1;
+                cbNhanVien.SelectedValue = Forms.frmMain.MaNhanVienDangNhap;
+                cbNhanVien.Enabled = false;
 
                 // ================= 3. HÌNH THỨC THANH TOÁN =================
                 var httts = db.HinhThucThanhToans

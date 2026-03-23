@@ -69,7 +69,7 @@ namespace QLBanHang.Forms
                         cboChatLieu.SelectedValue = spEdit.MaChatLieu;
                         cboDonViTinh.Text = spEdit.DonViTinh;
                         txtSoLuong.Text = spEdit.SoLuongTon.ToString();
-                        txtGiaNhap.Text = spEdit.GiaNhap?.ToString("0");
+                        // txtGiaNhap.Text = spEdit.GiaNhap?.ToString("0"); // SQL Không còn cột GiaNhap
                         txtGiaBan.Text = spEdit.GiaBan?.ToString("0");
                         chkDangKinhDoanh.Checked = spEdit.DangKinhDoanh ?? true;
 
@@ -94,7 +94,6 @@ namespace QLBanHang.Forms
                             // Khóa (ReadOnly / Disable) toàn bộ các ô nhập liệu
                             txtTenSP.ReadOnly = true;
                             txtSoLuong.ReadOnly = true;
-                            txtGiaNhap.ReadOnly = true;
                             txtGiaBan.ReadOnly = true;
                             cboChatLieu.Enabled = false;
                             cboDonViTinh.Enabled = false;
@@ -188,7 +187,7 @@ namespace QLBanHang.Forms
                 sp.DonViTinh = cboDonViTinh.Text.Trim();
                 sp.DangKinhDoanh = chkDangKinhDoanh.Checked;
                 sp.SoLuongTon = int.Parse(txtSoLuong.Text.Trim() == "" ? "0" : txtSoLuong.Text.Trim());
-                sp.GiaNhap = decimal.Parse(txtGiaNhap.Text.Trim() == "" ? "0" : txtGiaNhap.Text.Trim());
+                // sp.GiaNhap = decimal.Parse(txtGiaNhap.Text.Trim() == "" ? "0" : txtGiaNhap.Text.Trim());
                 sp.GiaBan = decimal.Parse(txtGiaBan.Text.Trim() == "" ? "0" : txtGiaBan.Text.Trim());
 
                 if (picHinhAnh.Image != null && picHinhAnh.Image != Properties.Resources.ThemSanPham)

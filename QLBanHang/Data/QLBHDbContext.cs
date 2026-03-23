@@ -9,6 +9,7 @@ namespace QLBanHang.Data
         public virtual DbSet<ChatLieu> ChatLieus { get; set; }
         public virtual DbSet<ChiTietHoaDonBan> ChiTietHoaDonBans { get; set; }
         public virtual DbSet<ChiTietPhieuNhap> ChiTietPhieuNhaps { get; set; }
+        public virtual DbSet<ChucVu> ChucVus { get; set; }
         public virtual DbSet<DoiTraHang> DoiTraHangs { get; set; }
         public virtual DbSet<HinhThucThanhToan> HinhThucThanhToans { get; set; }
         public virtual DbSet<HoaDonBan> HoaDonBans { get; set; }
@@ -55,6 +56,9 @@ namespace QLBanHang.Data
             modelBuilder.Entity<NhaCungCap>().HasKey(e => e.MaNcc);
             modelBuilder.Entity<NhaCungCap>().ToTable("NhaCungCap");
 
+            modelBuilder.Entity<ChucVu>().HasKey(e => e.MaChucVu);
+            modelBuilder.Entity<ChucVu>().ToTable("ChucVu");
+
             modelBuilder.Entity<NhanVien>().HasKey(e => e.MaNhanVien);
             modelBuilder.Entity<NhanVien>().ToTable("NhanVien");
 
@@ -66,15 +70,13 @@ namespace QLBanHang.Data
 
             modelBuilder.Entity<TaiKhoan>(entity =>
             {
-                entity.HasKey(e => e.MaTaiKhoan); // Sửa từ TenDangNhap thành MaTaiKhoan
+                entity.HasKey(e => e.MaNhanVien); 
                 entity.ToTable("TaiKhoan");
-
-                entity.Property(e => e.MaNhanVien).HasColumnName("MaNhanVien");
 
                 entity.HasOne(t => t.MaNhanVienNavigation)
                     .WithMany(nv => nv.TaiKhoans)
                     .HasForeignKey(t => t.MaNhanVien)
-                    .OnDelete(DeleteBehavior.SetNull);
+                    .OnDelete(DeleteBehavior.Cascade);
             });
             modelBuilder.Entity<ChiTietHoaDonBan>()
                 .HasOne(ct => ct.MaHoaDonNavigation)
@@ -144,6 +146,12 @@ namespace QLBanHang.Data
                 .WithMany(cl => cl.SanPhams)
                 .HasForeignKey(sp => sp.MaChatLieu)
                 .OnDelete(DeleteBehavior.Restrict);
+
+            modelBuilder.Entity<NhanVien>()
+                .HasOne(nv => nv.MaChucVuNavigation)
+                .WithMany(cv => cv.NhanViens)
+                .HasForeignKey(nv => nv.MaChucVu)
+                .OnDelete(DeleteBehavior.SetNull);
 
             base.OnModelCreating(modelBuilder);
         }

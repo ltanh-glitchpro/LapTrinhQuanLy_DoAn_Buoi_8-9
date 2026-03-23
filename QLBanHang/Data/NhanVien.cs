@@ -15,9 +15,11 @@ namespace QLBanHang.Data
 
         public int MaNhanVien { get; set; }
         public string HoTen { get; set; }
-        public string GioiTinh { get; set; }
+        public bool? GioiTinh { get; set; }
         public string DienThoai { get; set; }
-        public string ChucVu { get; set; }
+        public int? MaChucVu { get; set; }
+
+        public virtual ChucVu MaChucVuNavigation { get; set; }
 
         public virtual ICollection<HoaDonBan> HoaDonBans { get; set; }
         public virtual ICollection<PhieuNhapKho> PhieuNhapKhos { get; set; }

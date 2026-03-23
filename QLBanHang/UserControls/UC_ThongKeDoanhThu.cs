@@ -63,12 +63,18 @@ namespace QLBanHang.UserControls
                         .AsNoTracking()
                         .ToListAsync();
 
+                    // Lấy giá nhập mới nhất của từng sản phẩm để tính lợi nhuận
+                    var dictGiaNhap = await db.ChiTietPhieuNhaps
+                        .GroupBy(x => x.MaSanPham)
+                        .Select(g => new { MaSP = g.Key, GiaNhap = g.OrderByDescending(c => c.MaPhieuNhap).FirstOrDefault().DonGiaNhap })
+                        .ToDictionaryAsync(x => x.MaSP, x => x.GiaNhap);
+
                     // 1. CẬP NHẬT 4 THẺ KPI (TỔNG QUAN)
                     decimal tongDoanhThu = dataRaw.Sum(x => x.ThanhTien ?? (x.DonGiaBan * x.SoLuong));
 
                     // Lợi nhuận = (Giá Bán - Giá Nhập) * Số lượng
                     decimal tongLoiNhuan = dataRaw.Sum(x =>
-                        (x.DonGiaBan - (x.MaSanPhamNavigation?.GiaNhap ?? 0)) * x.SoLuong);
+                        (x.DonGiaBan - (dictGiaNhap.ContainsKey(x.MaSanPham) ? dictGiaNhap[x.MaSanPham] : 0)) * x.SoLuong);
 
                     int soDonHang = dataRaw.Select(x => x.MaHoaDon).Distinct().Count();
                     int soSpDaBan = dataRaw.Sum(x => x.SoLuong);
@@ -91,7 +97,7 @@ namespace QLBanHang.UserControls
                     {
                         ThoiGian = g.Key,
                         DoanhThu = (double)g.Sum(x => x.ThanhTien ?? (x.DonGiaBan * x.SoLuong)),
-                        LoiNhuan = (double)g.Sum(x => (x.DonGiaBan - (x.MaSanPhamNavigation?.GiaNhap ?? 0)) * x.SoLuong)
+                        LoiNhuan = (double)g.Sum(x => (x.DonGiaBan - (dictGiaNhap.ContainsKey(x.MaSanPham) ? dictGiaNhap[x.MaSanPham] : 0)) * x.SoLuong)
                     })
                     .OrderBy(x => x.ThoiGian)
                     .ToList();

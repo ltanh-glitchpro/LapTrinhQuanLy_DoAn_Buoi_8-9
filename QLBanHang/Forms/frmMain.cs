@@ -7,14 +7,19 @@ using System.Drawing.Drawing2D;
 
 namespace QLBanHang.Forms
 {
-    public partial class frmMainAdmin : UIForm
-    {
+    public partial class frmMain : UIForm
+    {// =========================================================
+        // 1. BIẾN LƯU THÔNG TIN NGƯỜI ĐĂNG NHẬP (TRUY CẬP MỌI NƠI)
+        // =========================================================
+        public static int MaNhanVienDangNhap = 1;
+        public static string TenNhanVienDangNhap = "";
+        public static string QuyenHanDangNhap = ""; // <-- THÊM BIẾN MỚI NÀY
+
         private System.Windows.Forms.Timer marqueeTimer;
         private string marqueeText = string.Empty;
         private int marqueePos = 0;
-        // 1. Khai báo biến Menu ở ngay đầu Class
         private Sunny.UI.UIContextMenuStrip menuThongKe;
-        public frmMainAdmin()
+        public frmMain()
         {
             InitializeComponent();
             WindowState = FormWindowState.Maximized;
@@ -24,6 +29,17 @@ namespace QLBanHang.Forms
 
             // 3. Đăng ký sự kiện Click cho nút Thống kê (phòng hờ bạn chưa click đúp bên Designer)
             btnThongKe.Click += btnThongKe_Click;
+
+            // =========================================================
+            // GẮN THÔNG TIN LÊN 2 LABEL RIÊNG BIỆT CHO ĐẸP
+            // =========================================================
+            lblTenNguoiDung.Text = TenNhanVienDangNhap;
+
+            // (Lưu ý: Đảm bảo bạn đã kéo thả và đặt tên 1 label là lblQuyenHan bên giao diện nhé)
+            if (lblQuyenHan != null)
+            {
+                lblQuyenHan.Text = QuyenHanDangNhap;
+            }
         }
         // =========================================================
         // HÀM TẠO GIAO DIỆN DROP-DOWN MENU CHO NÚT THỐNG KÊ
@@ -65,7 +81,9 @@ namespace QLBanHang.Forms
 
             // Tạo các nút
             ToolStripMenuItem itemDoanhThu = TaoNut("Thống kê Doanh thu");
-            itemDoanhThu.Click += (s, e) => { SetActiveButton(btnThongKe);
+            itemDoanhThu.Click += (s, e) =>
+            {
+                SetActiveButton(btnThongKe);
                 //Gắn UserControl Thống Kê Doanh Thu vào Panel chính khi bấm vào nút này
                 LoadUserControl(new UC_ThongKeDoanhThu());
             };
@@ -235,6 +253,12 @@ namespace QLBanHang.Forms
         {
             LoadUserControl(new UC_KhachHang());
             SetActiveButton(btnKhachHang);
+        }
+
+        private void btnNhapHang_Click(object sender, EventArgs e)
+        {
+            LoadUserControl(new UC_NhapKho());
+            SetActiveButton(btnNhapHang);
         }
     }
     // =========================================================================

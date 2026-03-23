@@ -1,5 +1,6 @@
 ﻿using System;
 using System.Collections.Generic;
+using System.ComponentModel.DataAnnotations.Schema;
 
 namespace QLBanHang.Data
 {
@@ -10,6 +11,11 @@ namespace QLBanHang.Data
         public int SoLuongNhap { get; set; }
         public decimal DonGiaNhap { get; set; }
 
+        // Khóa ngoại liên kết
+        [ForeignKey("MaPhieuNhap")]
         public virtual PhieuNhapKho MaPhieuNhapNavigation { get; set; }
+
+        [ForeignKey("MaSanPham")]
+        public virtual SanPham MaSanPhamNavigation { get; set; }
     }
 }

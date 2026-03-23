@@ -38,7 +38,6 @@
             uiLabel3 = new Sunny.UI.UILabel();
             uiLabel4 = new Sunny.UI.UILabel();
             lblChatLieu = new Sunny.UI.UILabel();
-            uiLabel6 = new Sunny.UI.UILabel();
             uiLabel7 = new Sunny.UI.UILabel();
             cboChatLieu = new Sunny.UI.UIComboBox();
             cboDonViTinh = new Sunny.UI.UIComboBox();
@@ -46,7 +45,6 @@
             btnLuuSanPham = new Sunny.UI.UIButton();
             uiSymbolButtonThuNho = new Sunny.UI.UISymbolButton();
             uiSymbolButtonThoat = new Sunny.UI.UISymbolButton();
-            txtGiaNhap = new Sunny.UI.UITextBox();
             txtGiaBan = new Sunny.UI.UITextBox();
             btnXoaSanPham = new Sunny.UI.UIButton();
             uiLabel5 = new Sunny.UI.UILabel();
@@ -182,23 +180,12 @@
             lblChatLieu.TabIndex = 8;
             lblChatLieu.Text = "CHẤT LIỆU";
             // 
-            // uiLabel6
-            // 
-            uiLabel6.BackColor = Color.Transparent;
-            uiLabel6.Font = new Font("Segoe UI", 10.2F, FontStyle.Bold);
-            uiLabel6.ForeColor = Color.FromArgb(48, 48, 48);
-            uiLabel6.Location = new Point(732, 252);
-            uiLabel6.Name = "uiLabel6";
-            uiLabel6.Size = new Size(94, 24);
-            uiLabel6.TabIndex = 9;
-            uiLabel6.Text = "GIÁ NHẬP";
-            // 
             // uiLabel7
             // 
             uiLabel7.BackColor = Color.Transparent;
             uiLabel7.Font = new Font("Segoe UI", 10.2F, FontStyle.Bold);
             uiLabel7.ForeColor = Color.FromArgb(48, 48, 48);
-            uiLabel7.Location = new Point(514, 324);
+            uiLabel7.Location = new Point(732, 252);
             uiLabel7.Name = "uiLabel7";
             uiLabel7.Size = new Size(83, 23);
             uiLabel7.TabIndex = 10;
@@ -248,7 +235,7 @@
             chkDangKinhDoanh.Checked = true;
             chkDangKinhDoanh.Font = new Font("Segoe UI", 9F, FontStyle.Regular, GraphicsUnit.Point, 163);
             chkDangKinhDoanh.ForeColor = Color.FromArgb(48, 48, 48);
-            chkDangKinhDoanh.Location = new Point(732, 352);
+            chkDangKinhDoanh.Location = new Point(732, 330);
             chkDangKinhDoanh.MinimumSize = new Size(1, 1);
             chkDangKinhDoanh.Name = "chkDangKinhDoanh";
             chkDangKinhDoanh.Size = new Size(151, 36);
@@ -306,27 +293,10 @@
             uiSymbolButtonThoat.TipsFont = new Font("Microsoft Sans Serif", 9F, FontStyle.Regular, GraphicsUnit.Point, 163);
             uiSymbolButtonThoat.Click += uiSymbolButtonThoat_Click;
             // 
-            // txtGiaNhap
-            // 
-            txtGiaNhap.Font = new Font("Segoe UI", 9F);
-            txtGiaNhap.Location = new Point(732, 276);
-            txtGiaNhap.Margin = new Padding(4, 5, 4, 5);
-            txtGiaNhap.MinimumSize = new Size(1, 16);
-            txtGiaNhap.Name = "txtGiaNhap";
-            txtGiaNhap.Padding = new Padding(5);
-            txtGiaNhap.RectColor = Color.FromArgb(255, 192, 192);
-            txtGiaNhap.ShowText = false;
-            txtGiaNhap.Size = new Size(188, 36);
-            txtGiaNhap.TabIndex = 4;
-            txtGiaNhap.Text = "0";
-            txtGiaNhap.TextAlignment = ContentAlignment.MiddleLeft;
-            txtGiaNhap.Type = Sunny.UI.UITextBox.UIEditType.Integer;
-            txtGiaNhap.Watermark = "Nhập giá nhập (VNĐ)...";
-            // 
             // txtGiaBan
             // 
             txtGiaBan.Font = new Font("Segoe UI", 9F);
-            txtGiaBan.Location = new Point(514, 348);
+            txtGiaBan.Location = new Point(732, 276);
             txtGiaBan.Margin = new Padding(4, 5, 4, 5);
             txtGiaBan.MinimumSize = new Size(1, 16);
             txtGiaBan.Name = "txtGiaBan";
@@ -360,7 +330,7 @@
             uiLabel5.BackColor = Color.Transparent;
             uiLabel5.Font = new Font("Segoe UI", 10.2F, FontStyle.Bold);
             uiLabel5.ForeColor = Color.FromArgb(48, 48, 48);
-            uiLabel5.Location = new Point(514, 394);
+            uiLabel5.Location = new Point(514, 374);
             uiLabel5.Name = "uiLabel5";
             uiLabel5.Size = new Size(68, 24);
             uiLabel5.TabIndex = 18;
@@ -369,7 +339,7 @@
             // txtMoTa
             // 
             txtMoTa.Font = new Font("Segoe UI", 9F);
-            txtMoTa.Location = new Point(514, 419);
+            txtMoTa.Location = new Point(514, 403);
             txtMoTa.Margin = new Padding(4, 5, 4, 5);
             txtMoTa.MinimumSize = new Size(1, 16);
             txtMoTa.Multiline = true;
@@ -377,7 +347,7 @@
             txtMoTa.Padding = new Padding(5);
             txtMoTa.RectColor = Color.FromArgb(255, 192, 192);
             txtMoTa.ShowText = false;
-            txtMoTa.Size = new Size(406, 75);
+            txtMoTa.Size = new Size(406, 91);
             txtMoTa.TabIndex = 6;
             txtMoTa.TextAlignment = ContentAlignment.MiddleLeft;
             txtMoTa.Watermark = "Mô tả sản phẩm";
@@ -391,7 +361,6 @@
             Controls.Add(uiLabel5);
             Controls.Add(btnXoaSanPham);
             Controls.Add(txtGiaBan);
-            Controls.Add(txtGiaNhap);
             Controls.Add(uiSymbolButtonThuNho);
             Controls.Add(uiSymbolButtonThoat);
             Controls.Add(btnLuuSanPham);
@@ -399,7 +368,6 @@
             Controls.Add(cboDonViTinh);
             Controls.Add(cboChatLieu);
             Controls.Add(uiLabel7);
-            Controls.Add(uiLabel6);
             Controls.Add(lblChatLieu);
             Controls.Add(uiLabel4);
             Controls.Add(uiLabel3);
@@ -434,7 +402,6 @@
         private Sunny.UI.UILabel uiLabel3;
         private Sunny.UI.UILabel uiLabel4;
         private Sunny.UI.UILabel lblChatLieu;
-        private Sunny.UI.UILabel uiLabel6;
         private Sunny.UI.UILabel uiLabel7;
         private Sunny.UI.UIComboBox cboChatLieu;
         private Sunny.UI.UIComboBox cboDonViTinh;
@@ -442,7 +409,6 @@
         private Sunny.UI.UIButton btnLuuSanPham;
         private Sunny.UI.UISymbolButton uiSymbolButtonThuNho;
         private Sunny.UI.UISymbolButton uiSymbolButtonThoat;
-        private Sunny.UI.UITextBox txtGiaNhap;
         private Sunny.UI.UITextBox txtGiaBan;
         private Sunny.UI.UIButton btnXoaSanPham;
         private Sunny.UI.UILabel uiLabel5;

@@ -1,6 +1,6 @@
 ﻿namespace QLBanHang.Forms
 {
-    partial class frmMainAdmin
+    partial class frmMain
     {
         private System.ComponentModel.IContainer components = null;
 
@@ -22,16 +22,19 @@
             btnDashborad = new Sunny.UI.UISymbolButton();
             btnNhanVien = new Sunny.UI.UISymbolButton();
             btnHoaDon = new Sunny.UI.UISymbolButton();
+            btnThongKe = new Sunny.UI.UISymbolButton();
             btnSanPham = new Sunny.UI.UISymbolButton();
             btnDangXuat = new Sunny.UI.UISymbolButton();
             btnTaiKhoan = new Sunny.UI.UISymbolButton();
             panelPhai = new Panel();
+            lblQuyenHan = new Sunny.UI.UILabel();
+            lblTenNguoiDung = new Sunny.UI.UILabel();
+            uiAvatar = new Sunny.UI.UIAvatar();
             uiSymbolButtonThuNho = new Sunny.UI.UISymbolButton();
             uiSymbolButtonThoat = new Sunny.UI.UISymbolButton();
             monthCalendar1 = new MonthCalendar();
             panelMain = new Panel();
             uC_Dashboard1 = new QLBanHang.UserControls.UC_Dashboard();
-            btnThongKe = new Sunny.UI.UISymbolButton();
             panelMenu.SuspendLayout();
             panelPhai.SuspendLayout();
             panelMain.SuspendLayout();
@@ -115,6 +118,7 @@
             btnNhapHang.TabIndex = 4;
             btnNhapHang.Text = "NHẬP HÀNG";
             btnNhapHang.TipsFont = new Font("Microsoft Sans Serif", 9F, FontStyle.Regular, GraphicsUnit.Point, 163);
+            btnNhapHang.Click += btnNhapHang_Click;
             // 
             // btnDashborad
             // 
@@ -174,6 +178,25 @@
             btnHoaDon.Text = "ĐƠN HÀNG";
             btnHoaDon.TipsFont = new Font("Microsoft Sans Serif", 9F, FontStyle.Regular, GraphicsUnit.Point, 163);
             btnHoaDon.Click += btnHoaDon_Click;
+            // 
+            // btnThongKe
+            // 
+            btnThongKe.BackColor = Color.FromArgb(30, 30, 35);
+            btnThongKe.FillColor = Color.FromArgb(30, 30, 35);
+            btnThongKe.FillHoverColor = Color.FromArgb(248, 164, 175);
+            btnThongKe.Font = new Font("Segoe UI", 10.8F, FontStyle.Bold);
+            btnThongKe.Location = new Point(0, 539);
+            btnThongKe.MinimumSize = new Size(1, 1);
+            btnThongKe.Name = "btnThongKe";
+            btnThongKe.Padding = new Padding(12, 0, 0, 0);
+            btnThongKe.Radius = 30;
+            btnThongKe.RectColor = Color.FromArgb(30, 30, 35);
+            btnThongKe.Size = new Size(268, 80);
+            btnThongKe.Symbol = 61568;
+            btnThongKe.SymbolSize = 20;
+            btnThongKe.TabIndex = 5;
+            btnThongKe.Text = "THỐNG KÊ";
+            btnThongKe.TipsFont = new Font("Microsoft Sans Serif", 9F, FontStyle.Regular, GraphicsUnit.Point, 163);
             // 
             // btnSanPham
             // 
@@ -238,6 +261,9 @@
             // panelPhai
             // 
             panelPhai.BackColor = Color.FromArgb(30, 30, 35);
+            panelPhai.Controls.Add(lblQuyenHan);
+            panelPhai.Controls.Add(lblTenNguoiDung);
+            panelPhai.Controls.Add(uiAvatar);
             panelPhai.Controls.Add(uiSymbolButtonThuNho);
             panelPhai.Controls.Add(uiSymbolButtonThoat);
             panelPhai.Controls.Add(monthCalendar1);
@@ -247,6 +273,39 @@
             panelPhai.Name = "panelPhai";
             panelPhai.Size = new Size(318, 925);
             panelPhai.TabIndex = 2;
+            // 
+            // lblQuyenHan
+            // 
+            lblQuyenHan.BackColor = Color.Transparent;
+            lblQuyenHan.Font = new Font("Segoe UI", 10.8F, FontStyle.Bold);
+            lblQuyenHan.ForeColor = Color.FromArgb(128, 255, 128);
+            lblQuyenHan.Location = new Point(61, 193);
+            lblQuyenHan.Name = "lblQuyenHan";
+            lblQuyenHan.Size = new Size(254, 32);
+            lblQuyenHan.TabIndex = 13;
+            lblQuyenHan.Text = "Name";
+            lblQuyenHan.TextAlign = ContentAlignment.MiddleLeft;
+            // 
+            // lblTenNguoiDung
+            // 
+            lblTenNguoiDung.BackColor = Color.Transparent;
+            lblTenNguoiDung.Font = new Font("Segoe UI", 10.8F, FontStyle.Bold);
+            lblTenNguoiDung.ForeColor = Color.Fuchsia;
+            lblTenNguoiDung.Location = new Point(61, 161);
+            lblTenNguoiDung.Name = "lblTenNguoiDung";
+            lblTenNguoiDung.Size = new Size(254, 32);
+            lblTenNguoiDung.TabIndex = 12;
+            lblTenNguoiDung.Text = "Name";
+            lblTenNguoiDung.TextAlign = ContentAlignment.MiddleLeft;
+            // 
+            // uiAvatar
+            // 
+            uiAvatar.Font = new Font("Microsoft Sans Serif", 12F, FontStyle.Regular, GraphicsUnit.Point, 163);
+            uiAvatar.Location = new Point(-10, 161);
+            uiAvatar.MinimumSize = new Size(1, 1);
+            uiAvatar.Name = "uiAvatar";
+            uiAvatar.Size = new Size(80, 75);
+            uiAvatar.TabIndex = 11;
             // 
             // uiSymbolButtonThuNho
             // 
@@ -302,26 +361,7 @@
             uC_Dashboard1.Size = new Size(1258, 819);
             uC_Dashboard1.TabIndex = 0;
             // 
-            // btnThongKe
-            // 
-            btnThongKe.BackColor = Color.FromArgb(30, 30, 35);
-            btnThongKe.FillColor = Color.FromArgb(30, 30, 35);
-            btnThongKe.FillHoverColor = Color.FromArgb(248, 164, 175);
-            btnThongKe.Font = new Font("Segoe UI", 10.8F, FontStyle.Bold);
-            btnThongKe.Location = new Point(0, 539);
-            btnThongKe.MinimumSize = new Size(1, 1);
-            btnThongKe.Name = "btnThongKe";
-            btnThongKe.Padding = new Padding(12, 0, 0, 0);
-            btnThongKe.Radius = 30;
-            btnThongKe.RectColor = Color.FromArgb(30, 30, 35);
-            btnThongKe.Size = new Size(268, 80);
-            btnThongKe.Symbol = 61568;
-            btnThongKe.SymbolSize = 20;
-            btnThongKe.TabIndex = 5;
-            btnThongKe.Text = "THỐNG KÊ";
-            btnThongKe.TipsFont = new Font("Microsoft Sans Serif", 9F, FontStyle.Regular, GraphicsUnit.Point, 163);
-            // 
-            // frmMainAdmin
+            // frmMain
             // 
             AllowShowTitle = false;
             BackColor = Color.FromArgb(30, 30, 35);
@@ -329,7 +369,7 @@
             Controls.Add(panelMain);
             Controls.Add(panelPhai);
             Controls.Add(panelMenu);
-            Name = "frmMainAdmin";
+            Name = "frmMain";
             Padding = new Padding(0);
             RectColor = Color.FromArgb(30, 30, 35);
             ShowTitle = false;
@@ -362,5 +402,8 @@
         private Sunny.UI.UISymbolButton uiSymbolButtonThuNho;
         private Sunny.UI.UISymbolButton uiSymbolButtonThoat;
         private Sunny.UI.UISymbolButton btnThongKe;
+        private Sunny.UI.UIAvatar uiAvatar;
+        private Sunny.UI.UILabel lblTenNguoiDung;
+        private Sunny.UI.UILabel lblQuyenHan;
     }
 }
